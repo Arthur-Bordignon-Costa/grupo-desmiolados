@@ -9,16 +9,24 @@ if (!nomeTorneio || !cidadeTorneio || !dataTorneio) {
     console.log (`O ${nomeTorneio} será realizado na cidade de ${cidadeTorneio} no ano ${dataTorneio}.`);
 }
 const time = ['Binary Masters', 'Bug Hunters', 'Code Warriors', 'Stack Legends', 'Null Squad'];
-
-function Pontuacao(){
-    pontosEquipes[i] = Math.floor(Math.random() * MAX_PONTOS) + 1;
-    console.log(`A equipe ${equipes[i]} possui ${pontosEquipes[i]} `);
+function exibirEquipes() {
+    console.log ('================================');
+    for (let i = 0; i < time.length; i++) {
+        console.log (`Equipe ${i + 1}: ${time[i]}`);
+    }    
 }
-
-console.log ('================================');
-console.log (`Equipe: ${time[0]}`);
-console.log (`Equipe: ${time[1]}`);
-console.log (`Equipe: ${time[2]}`);
-console.log (`Equipe: ${time[3]}`);
-console.log (`Equipe: ${time[4]}`);
-console.log (`================================`);
+exibirEquipes();
+function pontuacao() {
+    let pontoAleatorio = Math.floor(Math.random() * 101);
+    return [pontoAleatorio];
+}
+function pontosEquipes() {
+    console.log('================================');
+    console.log('Pontuação das Equipes:');
+    for (let i = 0; i < time.length; i++) {
+        let pontos = pontuacao()[0];
+        console.log(`${time[i]}: ${pontos} pontos`);
+    }
+    console.log('================================');
+}
+pontosEquipes();
