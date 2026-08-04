@@ -121,3 +121,27 @@ hr {
     background-color: var(--primary-color-darker);
     margin: 30px 0;
 }
+
+.about-author {
+    background-color: #eef4f5;
+    padding: 15px;
+    border-left: 4px solid var(--primary-color);
+    margin-top: 30px;
+}
+
+.main-footer {
+    background-color: var(--primary-dark);
+    color: #000000;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.main-footer a {
+    color: #0f34d6;
+    text-decoration: none;
+}
+
+.main-footer a:hover {
+    text-decoration: underline;
+}
