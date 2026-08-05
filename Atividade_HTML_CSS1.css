@@ -130,7 +130,7 @@ hr {
 }
 
 .main-footer {
-    background-color: var(--primary-dark);
+    background-color: var(--primary-color-darker);
     color: #000000;
     text-align: center;
     padding: 20px;
