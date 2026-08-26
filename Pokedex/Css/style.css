@@ -26,7 +26,8 @@ body {
     background-color: var(--cor-principal);
     color: var(--cor-text);
 }
-main {
+main, header {
+    display: block;     
    background-color: var(--cor-principal);
 }
 
