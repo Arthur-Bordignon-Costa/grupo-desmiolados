@@ -18,19 +18,24 @@
             </a>
             <nav class="header-nav">
                 <form action="">
-                                        <input type="text" placeholder="Pesquisar por nome ou codigo..." />
-                                        <div class="dropdown">
-                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Dropdown button
-                    </button>
-                    <ul class="dropdown-menu">
-                        <li><input type="checkbox" id="fogo" />
-                        <label for="fogo" class="dropdown-item">FOGO</label></li>
-                        <li><input type="checkbox" id="agua" />
-                        <label for="agua" class="dropdown-item">ÁGUA</label></li>
-                        <li><input type="checkbox" id="planta" />
-                        <label for="planta" class="dropdown-item">PLANTA</label></li>
-                    </ul>
+                    <input type="text" placeholder="Pesquisar por nome ou codigo..." />
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown button
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <input type="checkbox" id="fogo" />
+                                <label for="fogo" class="dropdown-item">FOGO</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="agua" />
+                                <label for="agua" class="dropdown-item">ÁGUA</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="planta" />
+                                <label for="planta" class="dropdown-item">PLANTA</label>
+                            </li>
+                        </ul>
                     </div>
                 </form>
             </nav>
@@ -40,31 +45,31 @@
         <section>
             <div>
                 <div>
-                    <p class="pokemon-number">#0158</p>
+                    <p id="pokemon-number">#0158</p>
                     <h1 id="pokemon-name">TOTODILE</h1>
                 </div>
                 <button class="pokemon-fav">
-                    <img src="assets/starShine.png" alt="Favoritar Pokemon" />
+                    <img id="pokemon-favorite" src="assets/starShine.png" alt="Favoritar Pokemon" />
                 </button>
             </div>
             <div>
-                <img src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/158.png' alt="Imagem do Pokemon" />
+                <img id="pokemon-img" src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/158.png' alt="Imagem do Pokemon" />
             </div>
             <div>
                 <div>
                     <span>M</span><span>F</span>
                 </div>
                 <div>
-                    <span>Agua</span>
+                    <span id="pokemon-type">Agua</span>
                 </div>
             </div>
             <div>
                 <div><dt>ALTURA</dt>
-                    <dd>0,6 m </dd></div>
+                    <dd id="pokemon-altura">0,6 m </dd></div>
                 <div><dt>PESO</dt>
-                    <dd>9,5 kg</dd></div>
+                    <dd id="pokemon-peso">9,5 kg</dd></div>
                 <div><dt>ESPECIE</dt>
-                    <dd>NAO SEI</dd></div>
+                    <dd id="pokemon-especie">NAO SEI</dd></div>
             </div>
             <div>
                 <h2>SOBRE</h2>
@@ -83,10 +88,11 @@
                         <li class="stat">
                             <div class="stat-info">
                                 <span>HP</span>
-                                <span>50</span>
+                                <span id="stat-hp">50</span>
                             </div>
 
                             <progress
+                                id="stat-hp-progress"
                                 class="stat-progress"
                                 value="50"
                                 max="100"
@@ -96,10 +102,10 @@
                         <li class="stat">
                             <div class="stat-info">
                                 <span>ATAQUE</span>
-                                <span>60</span>
+                                <span id="stat-ataque">60</span>
                             </div>
-
                             <progress
+                                id="stat-ataque-progress"
                                 class="stat-progress"
                                 value="60"
                                 max="100"
@@ -109,10 +115,11 @@
                         <li class="stat">
                             <div class="stat-info">
                                 <span>DEFESA</span>
-                                <span>40</span>
+                                <span id="stat-defesa">40</span>
                             </div>
 
                             <progress
+                                id="stat-defesa-progress"
                                 class="stat-progress"
                                 value="40"
                                 max="100"
@@ -122,40 +129,43 @@
                         <li class="stat">
                             <div class="stat-info">
                                 <span>ATK ESPECIAL</span>
-                                <span>40</span>
+                                <span id="stat-atk-especial">40</span>
                             </div>
 
                             <progress
+                                id="stat-atk-especial-progress"
                                 class="stat-progress"
                                 value="40"
                                 max="100"
-                                aria-label="Defesa: 40 de 100"
+                                aria-label="Ataque Especial: 40 de 100"
                             ></progress>
                         </li>
                         <li class="stat">
                             <div class="stat-info">
                                 <span>DEF ESPECIAL</span>
-                                <span>40</span>
+                                <span id="stat-def-especial">40</span>
                             </div>
 
                             <progress
+                                id="stat-def-especial-progress"
                                 class="stat-progress"
                                 value="40"
                                 max="100"
-                                aria-label="Defesa: 40 de 100"
+                                aria-label="Defesa Especial: 40 de 100"
                             ></progress>
                         </li>
                         <li class="stat">
                             <div class="stat-info">
                                 <span>VELOCIDADE</span>
-                                <span>40</span>
+                                <span id="stat-velocidade">40</span>
                             </div>
 
                             <progress
+                                id="stat-velocidade-progress"
                                 class="stat-progress"
                                 value="40"
                                 max="100"
-                                aria-label="Defesa: 40 de 100"
+                                aria-label="Velocidade: 40 de 100"
                             ></progress>
                         </li>
                     </ul>
@@ -212,8 +222,6 @@
             </div>
         </section>
     </main>
-    <script src="js/array_pokedex.js"></script>
-    <script src="js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script src="js/main.js"></script>
   </body>

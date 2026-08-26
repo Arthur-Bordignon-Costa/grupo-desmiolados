@@ -29,8 +29,8 @@ body {
     color: var(--cor-text);
 }
 main, header {
+    display: block;     
    background-color: var(--cor-principal);
-   font-family: 'Press Start 2P', Arial, Helvetica, sans-serif;
 }
 
 img,
