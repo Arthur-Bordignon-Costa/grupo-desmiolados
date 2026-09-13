@@ -1,0 +1,28 @@
+#pokedex {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+#pokedex.ativo {
+    display: flex;
+}
+
+#pokedex-content {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    transform-origin: center center;
+    pointer-events: auto;
+}
+
+.fechar {
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
