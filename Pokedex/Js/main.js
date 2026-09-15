@@ -31,14 +31,17 @@ const pokemons = [
         evolucoes: [
             {
                 id: 155,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/155.png",
                 nome: "Cyndaquil"
             },
             {
                 id: 156,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/156.png",
                 nome: "Quilava"
             },
             {
                 id: 157,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/157.png",
                 nome: "Typhlosion"
             }
         ]
@@ -76,14 +79,17 @@ const pokemons = [
         evolucoes: [
             {
                 id: 155,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/155.png",
                 nome: "Cyndaquil"
             },
             {
                 id: 156,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/156.png",
                 nome: "Quilava"
             },
             {
                 id: 157,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/157.png",
                 nome: "Typhlosion"
             }
         ]
@@ -121,14 +127,17 @@ const pokemons = [
         evolucoes: [
             {
                 id: 158,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/158.png",
                 nome: "Totodile"
             },
             {
                 id: 159,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/159.png",
                 nome: "Croconaw"
             },
             {
                 id: 160,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/160.png",
                 nome: "Feraligatr"
             }
         ]
@@ -166,14 +175,17 @@ const pokemons = [
         evolucoes: [
             {
                 id: 158,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/158.png",
                 nome: "Totodile"
             },
             {
                 id: 159,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/159.png",
                 nome: "Croconaw"
             },
             {
                 id: 160,
+                image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/160.png",
                 nome: "Feraligatr"
             }
         ]
