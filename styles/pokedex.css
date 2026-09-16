@@ -1,0 +1,262 @@
+/* ========================================
+   POKEDEX - JANELA PRINCIPAL
+   ======================================== */
+
+#pokedex {
+    display: none;
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 45vw;
+    height: 55vh;
+
+    min-width: 700px;
+    min-height: 500px;
+
+    z-index: 1000;
+
+    box-sizing: border-box;
+
+    background: #d93636;
+
+    border: 6px solid #b91c1c;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    padding: 6px;
+
+    pointer-events: none;
+}
+
+#pokedex.ativo {
+    display: flex;
+
+    flex-direction: column;
+
+    pointer-events: auto;
+}
+
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.pokedex .top-header {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    box-sizing: border-box;
+
+    background: #1599b5;
+
+    border-bottom: 3px solid #850b0b;
+
+    flex-shrink: 0;
+
+    position: relative;
+
+    z-index: 20;
+}
+
+
+/* ========================================
+   TÍTULO DO HEADER
+   ======================================== */
+
+.pokedex .header-left {
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #ffffff;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   NOME DO GRUPO
+   ======================================== */
+
+.pokedex .header-right {
+    font-size: 15px;
+
+    color: #f7f4f4;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   BOTÕES INFERIORES
+   ======================================== */
+
+.pokedex .bottom-bar {
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 8px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    z-index: 100;
+}
+
+.pokedex .bottom-bar div {
+    width: 30px;
+
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    border: 2px solid #0b7285;
+
+    border-radius: 6px;
+
+    background: #76d7e8;
+
+    color: #064e5b;
+
+    font-size: 10px;
+
+    cursor: pointer;
+}
+
+.pokedex .bottom-bar div:hover {
+    background: #a5eaf5;
+}
+
+
+/* ========================================
+   BOTÃO FECHAR
+   ======================================== */
+
+.fechar {
+    border: none;
+
+    background: none;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE DA JANELA
+   ======================================== */
+
+@media (max-width: 800px) {
+
+    #pokedex {
+        width: calc(100vw - 20px);
+        height: calc(100vh - 20px);
+
+        min-width: 0;
+        min-height: 0;
+
+        max-width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+
+        border-width: 4px;
+
+        border-radius: 14px;
+
+        padding: 4px;
+    }
+
+    .pokedex .top-header {
+        height: 42px;
+
+        padding: 0 12px;
+    }
+
+    .pokedex .header-left {
+        font-size: 16px;
+    }
+
+    .pokedex .header-right {
+        font-size: 12px;
+    }
+}
+
+
+/* ========================================
+   TELAS PEQUENAS
+   ======================================== */
+
+@media (max-width: 550px) {
+
+    #pokedex {
+        width: calc(100vw - 10px);
+        height: calc(100vh - 10px);
+
+        max-width: calc(100vw - 10px);
+        max-height: calc(100vh - 10px);
+
+        border-width: 3px;
+
+        border-radius: 10px;
+
+        padding: 3px;
+    }
+
+    .pokedex .top-header {
+        height: 38px;
+
+        padding: 0 8px;
+    }
+
+    .pokedex .header-left {
+        font-size: 14px;
+    }
+
+    .pokedex .header-right {
+        font-size: 10px;
+    }
+
+    .pokedex .bottom-bar {
+        bottom: 4px;
+
+        gap: 5px;
+    }
+
+    .pokedex .bottom-bar div {
+        width: 26px;
+
+        height: 26px;
+
+        font-size: 9px;
+    }
+}
