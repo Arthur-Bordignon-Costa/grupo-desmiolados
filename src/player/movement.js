@@ -2,7 +2,15 @@ import { verificarColisao } from './collision.js';
 
 const keys = {};
 
+function precionar(letra){
+    keys[letra] = true;
+}
+function soltar(letra){
+    keys[letra] = false;
+}
+
 window.addEventListener('keydown', (event) => {
+    
     keys[event.key.toLowerCase()] = true;
 });
 
@@ -10,6 +18,33 @@ window.addEventListener('keyup', (event) => {
     keys[event.key.toLowerCase()] = false;
 });
 
+document.getElementById("up-control").addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    precionar("w");
+});
+
+document.getElementById("down-control").addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    precionar("s");
+});
+
+document.getElementById("left-control").addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    precionar("a");
+});
+
+document.getElementById("right-control").addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    precionar("d");
+});
+
+document.addEventListener("pointerup", (event) => {
+    event.preventDefault();
+    soltar("w")
+    soltar("a")
+    soltar("s")
+    soltar("d")
+})
 
 export function updatePlayer(player, colisoes, walkAction, talkAction) {
 

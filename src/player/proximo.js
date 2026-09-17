@@ -23,6 +23,15 @@ export function verificarProximidadeDeObjs(player, mapa) {
     if(distancia < 1.5) {
         console.log('O jogador está próximo da TV');
         tvElement.classList.add('ativo');
+
+        const posicaoTela = tvPos.clone();
+        posicaoTela.y += 0.2;
+
+        const x = (posicaoTela.x * 0.5 + 0.55) * window.innerWidth;
+        const y = (-posicaoTela.y * 0.5 + 0.5) * window.innerHeight;
+
+        tvElement.style.left = `${x}px`;
+        tvElement.style.top = `${y}px`;
     }else{
         tvElement.classList.remove('ativo');
     }

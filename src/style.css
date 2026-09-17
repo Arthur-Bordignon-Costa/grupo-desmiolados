@@ -4,6 +4,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    
 }
 
 html,
@@ -21,3 +22,4 @@ main,
 header {
     font-family: 'Press Start 2P', Arial, Helvetica, sans-serif;
 }
+

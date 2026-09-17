@@ -1,0 +1,18 @@
+#button-pokedex{
+    position: fixed;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+}
+
+#controls {
+    display: none;
+    touch-action: none;
+}
+
+
+/* Controles mobile */
+#controls {
+    display: none;
+}
+

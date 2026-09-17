@@ -1,4 +1,4 @@
-﻿import * as THREE from 'three';
+import * as THREE from 'three';
 import './style.css';
 import { createCena } from './three/scene.js';
 import { createCamera } from './three/camera.js';
@@ -8,26 +8,19 @@ import { loadModel } from './three/loader.js';
 import { updatePlayer } from './player/movement.js';
 import { criarColisoes } from './player/collision.js';
 import { verificarProximidadeDeObjs } from './player/proximo.js';
+import { carregarListaPokemon } from './pokedex/pokedex.js';
+import { configurarAnimacoes, animacaoAndar, animacaoConversar, misturadorAnimacoes } from './player/animacoes.js';
 
 const cena = createCena();
 const camera = createCamera();
 const renderizador = createRenderizador();
 
 createLights(cena);
-
 const relogio = new THREE.Clock();
 
 let jogador;
 let mapa;
-
 let colisoes = [];
-
-let misturadorAnimacoes;
-let animacaoAndar;
-let animacaoConversar;
-
-const telaPokedex = document.getElementById('pokedex');
-let pokedexAtiva = false;
 
 function ajustarEscalaResponsiva() {
     const larguraTela = window.innerWidth;
@@ -38,7 +31,7 @@ function ajustarEscalaResponsiva() {
         jogador.position.set(0.9, 0, 1);
 
     } else if (larguraTela < 1000) {
-        jogador.scale.setScalar(0.4);
+        jogador.scale.setScalar(0.3);
         mapa.scale.setScalar(0.5);
         jogador.position.set(1, 0, 1);
 
@@ -63,49 +56,11 @@ async function carregarModelos() {
         '/assets/models/ash.glb',
         cena
     );
-
     jogador = modeloJogador.scene;
-
-    misturadorAnimacoes = new THREE.AnimationMixer(jogador);
-
-    configurarAnimacoes(modeloJogador.animations);
-
+    configurarAnimacoes(modeloJogador.animations, jogador);
     ajustarEscalaResponsiva();
-
     console.log('Modelos carregados!');
 }
-
-function configurarAnimacoes(animacoes) {
-
-    const animacaoDeAndar = animacoes.find(
-        animacao => animacao.name === 'Walking'
-    );
-
-    const animacaoDeConversar = animacoes.find(
-        animacao => animacao.name === 'Talking'
-    );
-
-
-    if (!animacaoDeAndar || !animacaoDeConversar) {
-        console.warn('Animações não encontradas');
-        return;
-    }
-
-    animacaoAndar = misturadorAnimacoes.clipAction(animacaoDeAndar);
-    animacaoConversar = misturadorAnimacoes.clipAction(animacaoDeConversar);
-    console.log('Animações configuradas!');
-}
-
-function alternarPokedex() {
-    pokedexAtiva = !pokedexAtiva;
-    telaPokedex.classList.toggle('ativo',pokedexAtiva);
-}
-
-window.addEventListener('keydown', evento => {
-    if (evento.key.toLowerCase() === 'e') {
-        alternarPokedex();
-    }
-});
 
 
 window.addEventListener('resize', () => {
@@ -118,17 +73,11 @@ function animar() {
 
     const delta = relogio.getDelta();
 
-    atualizarJogador();
-
+    updatePlayer(jogador,colisoes,animacaoAndar,animacaoConversar);
     verificarProximidadeDeObjs(jogador, mapa);
-
     if (misturadorAnimacoes) misturadorAnimacoes.update(delta);
     
     renderizador.render(cena, camera);
-}
-
-function atualizarJogador() {
-    updatePlayer(jogador,colisoes,animacaoAndar,animacaoConversar);
 }
 
 async function iniciarJogo() {
@@ -142,8 +91,8 @@ async function iniciarJogo() {
         );
     }
 }
-
 iniciarJogo();
+carregarListaPokemon();
 
 const frames = [
     "POKEDEX  .",
@@ -152,7 +101,6 @@ const frames = [
 ];
 
 let currentFrame = 0;
-
 setInterval(() => {
     document.title = frames[currentFrame];
     currentFrame = (currentFrame + 1) % frames.length;
