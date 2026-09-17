@@ -1,176 +1,358 @@
+/* ======================================== 
+   ÁREA PRINCIPAL 
+   ======================================== */ 
+ 
 .pokedex .main { 
     display: grid; 
+ 
     grid-template-columns: 35fr 65fr; 
+ 
     gap: 8px; 
+ 
     width: 100%; 
+ 
     flex: 1; 
+ 
     min-height: 0; 
+ 
     padding: 8px; 
+ 
     padding-bottom: 48px; 
+ 
     box-sizing: border-box; 
+ 
     background: #1599b5; 
 } 
-
+ 
+ 
+/* ======================================== 
+   PAINEL ESQUERDO 
+   ======================================== */ 
+ 
 .pokedex .left-panel { 
     width: 100%; 
-    height: 100%;
+ 
+    height: 100%; 
+ 
     background: #49c4d4; 
+ 
     border: 3px solid #0b7285; 
+ 
     border-radius: 10px; 
+ 
     padding: 10px; 
+ 
     box-sizing: border-box; 
+ 
     min-width: 0; 
+ 
     min-height: 0; 
+ 
     overflow: hidden; 
-}
+} 
+ 
+ 
+/* ======================================== 
+   PESQUISA 
+   ======================================== */ 
  
 .pokedex .search { 
     width: 100%; 
+ 
     height: 34px; 
+ 
     padding: 0 10px; 
+ 
     box-sizing: border-box; 
+ 
     background: #d9f7fb; 
+ 
     border: 2px solid #168ca2; 
+ 
     border-radius: 6px; 
+ 
     color: #064e5b; 
+ 
     font-size: 12px; 
+ 
     outline: none; 
 } 
  
 .pokedex .search::placeholder { 
     color: #3c7882; 
 } 
-
+ 
+ 
+/* ======================================== 
+   LISTA 
+   ======================================== */ 
+ 
 .pokedex .pokemon-list { 
     margin-top: 10px; 
+ 
     display: flex; 
+ 
     flex-direction: column; 
+ 
     gap: 6px; 
+ 
     max-height: calc(100% - 45px); 
+ 
     overflow-y: auto; 
 } 
-
+ 
+ 
+/* ======================================== 
+   PAINEL DIREITO 
+   ======================================== */ 
+ 
 .pokedex .right-panel { 
     width: 100%; 
+ 
     height: 100%; 
+ 
     background: #49c4d4; 
+ 
     border: 3px solid #0b7285; 
+ 
     border-radius: 10px; 
+ 
     padding: 10px; 
+ 
     box-sizing: border-box; 
+ 
     min-width: 0; 
+ 
     min-height: 0; 
+ 
     overflow: hidden; 
 } 
+ 
+ 
+/* ======================================== 
+   NÚMERO + NOME DO POKÉMON 
+   ======================================== */ 
  
 .pokedex .pokemon-title { 
     display: flex; 
+ 
     align-items: center; 
+ 
     justify-content: flex-start; 
+ 
     gap: 0; 
+ 
     width: 100%; 
+ 
     height: 34px; 
+ 
     margin-bottom: 7px; 
+ 
     padding: 0 10px; 
+ 
     box-sizing: border-box; 
+ 
     background: #d9f7fb; 
+ 
     border: 2px solid #168ca2; 
+ 
     border-radius: 6px; 
+ 
     font-size: 16px; 
+ 
     font-weight: bold; 
+ 
     overflow: hidden; 
-}
+} 
+ 
+ 
+/* ======================================== 
+   NÚMERO 
+   ======================================== */ 
  
 .pokedex .pokemon-title .id { 
     color: #075b69; 
+ 
     padding-right: 8px; 
+ 
     border-right: 2px solid #7bcbd6; 
 } 
  
+ 
+/* ======================================== 
+   NOME 
+   ======================================== */ 
+ 
 .pokedex .pokemon-title .name { 
     color: #102a35; 
+ 
     padding-left: 8px; 
 } 
  
+ 
+/* ======================================== 
+   ÁREA DA IMAGEM 
+   ======================================== */ 
+ 
 .pokedex .display { 
     width: 100%; 
+ 
     height: 135px; 
+ 
     background: #72d9e5; 
+ 
     border: 3px solid #168ca2; 
+ 
     border-radius: 8px; 
+ 
     box-sizing: border-box; 
+ 
     display: flex; 
+ 
     align-items: center; 
+ 
     justify-content: center; 
+ 
     position: relative; 
+ 
     overflow: hidden; 
 } 
-
+ 
+ 
+/* ======================================== 
+   IMAGEM DO POKÉMON 
+   ======================================== */ 
+ 
 .pokedex .pokemon-big { 
     width: 110px; 
-    height: 110px;
+ 
+    height: 110px; 
+ 
     object-fit: contain; 
+ 
     image-rendering: pixelated; 
 } 
  
+ 
+/* ======================================== 
+   TIPOS 
+   ======================================== */ 
+ 
 .pokedex .types { 
     position: absolute; 
+ 
     top: 7px; 
+ 
     left: 7px; 
+ 
     display: flex; 
+ 
     gap: 5px; 
+ 
     z-index: 2; 
 } 
-
+ 
+ 
+/* ======================================== 
+   STATUS 
+   ======================================== */ 
+ 
 .pokedex .stats { 
     margin-top: 9px; 
+ 
     padding: 8px; 
+ 
     box-sizing: border-box; 
+ 
     background: #d9f7fb; 
+ 
     border: 2px solid #168ca2; 
+ 
     border-radius: 7px; 
 } 
  
 .pokedex .stats h3 { 
     margin: 0 0 7px 0; 
+ 
     font-size: 15px; 
+ 
     color: #075b69; 
 } 
  
+ 
+/* ======================================== 
+   LINHAS DOS STATUS 
+   ======================================== */ 
+ 
 .pokedex .stat { 
     display: grid; 
+ 
     grid-template-columns: 48px 30px minmax(0, 1fr); 
+ 
     align-items: center; 
+ 
     gap: 6px; 
+ 
     margin-bottom: 5px; 
 } 
-
+ 
+ 
+/* ======================================== 
+   NOME 
+   ======================================== */ 
+ 
 .pokedex .stat-name { 
     font-size: 11px; 
+ 
     font-weight: 600; 
+ 
     color: #164e5a; 
 } 
+ 
+ 
+/* ======================================== 
+   VALOR 
+   ======================================== */ 
  
 .pokedex .stat-value { 
     font-size: 11px; 
+ 
     font-weight: bold; 
+ 
     text-align: right; 
+ 
     color: #164e5a; 
 } 
  
+ 
+/* ======================================== 
+   BARRA 
+   ======================================== */ 
+ 
 .pokedex .stat-bar { 
     width: 100%; 
+ 
     height: 7px; 
+ 
     background: #a7dfe6; 
+ 
     border-radius: 20px; 
+ 
     overflow: hidden; 
 } 
  
 .pokedex .stat-bar span { 
     display: block; 
+ 
     height: 100%; 
+ 
     border-radius: 20px; 
 } 
+ 
+ 
+/* ======================================== 
+   CORES DOS STATUS 
+   ======================================== */ 
  
 .pokedex #hpBar { 
     background-color: #39c96b !important; 
@@ -194,4 +376,180 @@
  
 .pokedex #speedBar { 
     background-color: #e83e8c !important; 
+}
+/* ========================================
+   FAIXA CLARA DOS BOTÕES
+   NÃO ENVOLVE OS BOTÕES
+   ======================================== */
+.pokedex .bottom-button-background {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 5px;
+    height: 34px;
+    box-sizing: border-box;
+    background: #d9f7fb;
+    border: 2px solid #168ca2;
+    border-radius: 6px;
+    z-index: 1;
+}
+/* ========================================
+   BOTÕES
+   ======================================== */
+
+.pokedex .right-panel > .bottom-button {
+    position: absolute;
+    bottom: 6px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    box-sizing: border-box;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 2;
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+
+}
+/* ========================================
+   POSIÇÃO DOS 5 BOTÕES
+   ======================================== */
+
+.pokedex .right-panel > .bottom-button:nth-of-type(1) {
+    right: 205px;
+}
+.pokedex .right-panel > .bottom-button:nth-of-type(2) {
+    right: 167px;
+}
+.pokedex .right-panel > .bottom-button:nth-of-type(3) {
+    right: 129px;
+}
+.pokedex .right-panel > .bottom-button:nth-of-type(4) {
+    right: 91px;
+}
+.pokedex .right-panel > .bottom-button:nth-of-type(5) {
+    right: 53px;
+}
+/* ========================================
+   ÍCONES
+   ======================================== */
+.pokedex .bottom-button img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    opacity: 1;
+    filter: none;
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+
+}
+/* ========================================
+   HOVER
+   ======================================== */
+
+.pokedex .right-panel > .bottom-button:hover {
+    background: rgba(22, 140, 162, 0.12) !important;
+}
+.pokedex .right-panel > .bottom-button:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+/* ========================================
+   BOTÃO ATIVO
+   ======================================== */
+.pokedex .bottom-button.ativo {
+    background: rgba(22, 140, 162, 0.15) !important;
+}
+
+.pokedex .bottom-button.ativo img {
+    opacity: 1;
+    transform: scale(1.05);
+}
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+@media (max-width: 800px) {
+    /* ========================================
+       ÁREA PRINCIPAL RESPONSIVA
+       ======================================== */
+    .pokedex .main {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        align-items: stretch;
+    }
+
+    .pokedex .left-panel {
+        width: 100%;
+        height: 43%;
+        min-height: 230px;
+        flex-shrink: 0;
+        padding: 7px;
+    }
+    .pokedex .pokemon-grid {
+        height: calc(100% - 45px);
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .pokedex .pokemon-card {
+        height: 80px;
+        min-height: 80px;
+    }
+    .pokedex .pokemon-card img {
+        width: 55px;
+        height: 55px;
+    }
+    .pokedex .right-panel {
+        width: 100%;
+        height: auto;
+        min-height: 500px;
+        flex-shrink: 0;
+        padding: 10px;
+        padding-bottom: 48px;
+        box-sizing: border-box;
+    }
+    .pokedex .stats {
+        height: 165px;
+    }
+    .pokedex .bottom-button-background {
+        height: 30px;
+        left: 8px;
+        right: 8px;
+        bottom: 6px;
+    }
+    .pokedex .right-panel > .bottom-button {
+        width: 30px;
+        height: 30px;
+        bottom: 6px;
+    }
+    .pokedex .bottom-button img {
+        width: 18px;
+        height: 18px;
+    }
+    .pokedex .right-panel > .bottom-button:nth-of-type(1) {
+        right: 190px;
+    }
+    .pokedex .right-panel > .bottom-button:nth-of-type(2) {
+        right: 155px;
+    }
+    .pokedex .right-panel > .bottom-button:nth-of-type(3) {
+        right: 120px;
+    }
+    .pokedex .right-panel > .bottom-button:nth-of-type(4) {
+        right: 85px;
+    }
+    .pokedex .right-panel > .bottom-button:nth-of-type(5) {
+        right: 50px;
+    }
 }

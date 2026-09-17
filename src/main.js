@@ -1,4 +1,4 @@
-﻿import * as THREE from 'three';
+import * as THREE from 'three';
 import './style.css';
 import { createCena } from './three/scene.js';
 import { createCamera } from './three/camera.js';
@@ -8,6 +8,8 @@ import { loadModel } from './three/loader.js';
 import { updatePlayer } from './player/movement.js';
 import { criarColisoes } from './player/collision.js';
 import { verificarProximidadeDeObjs } from './player/proximo.js';
+import { carregarListaPokemon } from './pokedex/pokedex.js';
+import { configurarAnimacoes, animacaoAndar, animacaoConversar, misturadorAnimacoes } from './player/animacoes.js';
 
 const cena = createCena();
 const camera = createCamera();
@@ -46,29 +48,38 @@ async function carregarModelos() {
         cena
     );
     mapa = modeloMapa.scene;
+
     colisoes = criarColisoes(mapa);
     const modeloJogador = await loadModel(
         '/assets/models/ash.glb',
         cena
     );
     jogador = modeloJogador.scene;
+
     misturadorAnimacoes = new THREE.AnimationMixer(jogador);
+
     configurarAnimacoes(modeloJogador.animations);
+
     ajustarEscalaResponsiva();
     console.log('Modelos carregados!');
 }
 
 function configurarAnimacoes(animacoes) {
+
     const animacaoDeAndar = animacoes.find(
         animacao => animacao.name === 'Walking'
     );
+
     const animacaoDeConversar = animacoes.find(
         animacao => animacao.name === 'Talking'
     );
+
+
     if (!animacaoDeAndar || !animacaoDeConversar) {
         console.warn('Animações não encontradas');
         return;
     }
+
     animacaoAndar = misturadorAnimacoes.clipAction(animacaoDeAndar);
     animacaoConversar = misturadorAnimacoes.clipAction(animacaoDeConversar);
     console.log('Animações configuradas!');
@@ -85,23 +96,35 @@ window.addEventListener('keydown', evento => {
     }
 });
 
+
 window.addEventListener('resize', () => {
     renderizador.setSize(window.innerWidth, window.innerHeight);
     if (jogador && mapa) ajustarEscalaResponsiva();
 });
 
 function animar() {
+
     requestAnimationFrame(animar);
     const delta = relogio.getDelta();
+
     atualizarJogador();
+
     verificarProximidadeDeObjs(jogador, mapa);
     if (misturadorAnimacoes) misturadorAnimacoes.update(delta);
     renderizador.render(cena, camera);
 }
 
+
 function atualizarJogador() {
-    updatePlayer(jogador,colisoes,animacaoAndar,animacaoConversar);
+
+    updatePlayer(
+        jogador,
+        colisoes,
+        animacaoAndar,
+        animacaoConversar
+    );
 }
+
 
 async function iniciarJogo() {
     try {
@@ -114,8 +137,8 @@ async function iniciarJogo() {
         );
     }
 }
-
 iniciarJogo();
+carregarListaPokemon();
 
 const frames = [
     "POKEDEX  .",
@@ -124,7 +147,6 @@ const frames = [
 ];
 
 let currentFrame = 0;
-
 setInterval(() => {
     document.title = frames[currentFrame];
     currentFrame = (currentFrame + 1) % frames.length;
