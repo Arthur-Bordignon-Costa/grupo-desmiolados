@@ -1,7 +1,3 @@
-/* ========================================
-   POKEDEX - JANELA PRINCIPAL
-   ======================================== */
-
 #pokedex {
     display: none;
 
@@ -13,11 +9,9 @@
     transform: translate(-50%, -50%);
 
     width: 45vw;
-
     height: 55vh;
 
     min-width: 700px;
-
     min-height: 500px;
 
     z-index: 1000;
@@ -47,9 +41,9 @@
 }
 
 
-/* ========================================
-   HEADER
-   ======================================== */
+/* =========================
+   CABEÇALHO
+   ========================= */
 
 .pokedex .top-header {
     width: 100%;
@@ -78,10 +72,6 @@
 }
 
 
-/* ========================================
-   TÍTULO DO HEADER
-   ======================================== */
-
 .pokedex .header-left {
     font-size: 18px;
 
@@ -93,10 +83,6 @@
 }
 
 
-/* ========================================
-   NOME DO GRUPO
-   ======================================== */
-
 .pokedex .header-right {
     font-size: 15px;
 
@@ -106,18 +92,20 @@
 }
 
 
-/* ========================================
-   BOTÕES INFERIORES
-   ======================================== */
+/* =========================
+   BARRA INFERIOR
+   ========================= */
 
 .pokedex .bottom-bar {
     position: absolute;
 
-    left: 50%;
+    width: 260px;
+    height: 38px;
+
+    left: auto;
+    right: 10px;
 
     bottom: 8px;
-
-    transform: translateX(-50%);
 
     display: flex;
 
@@ -127,7 +115,14 @@
 
     gap: 7px;
 
+    margin-left: auto;
+    margin-right: 10px;
+
+    align-self: flex-end;
+
     z-index: 100;
+
+    box-sizing: border-box;
 }
 
 
@@ -163,9 +158,9 @@
 }
 
 
-/* ========================================
+/* =========================
    BOTÃO FECHAR
-   ======================================== */
+   ========================= */
 
 .fechar {
     border: none;
@@ -178,19 +173,9 @@
 }
 
 
-/* ========================================
-   RESPONSIVIDADE DA JANELA
-   ======================================== */
-
-/*
-   Até 800px de largura:
-   a própria janela passa a ocupar
-   praticamente toda a largura disponível.
-
-   IMPORTANTE:
-   o conteúdo interno NÃO é diminuído.
-   O main reorganiza os painéis.
-*/
+/* =========================
+   RESPONSIVIDADE - 800PX
+   ========================= */
 
 @media (max-width: 800px) {
 
@@ -233,9 +218,17 @@
 
 
     .pokedex .bottom-bar {
+        width: 230px;
+
+        height: 34px;
+
+        right: 8px;
+
         bottom: 6px;
 
         gap: 5px;
+
+        margin-right: 8px;
     }
 
 
@@ -249,24 +242,11 @@
 }
 
 
-/* ========================================
-   TELAS MUITO PEQUENAS
-   ======================================== */
+/* =========================
+   RESPONSIVIDADE - 550PX
+   ========================= */
 
 @media (max-width: 550px) {
-
-    .pokemon-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-}
-
-.pokemon-card {
-    aspect-ratio: 1 / 1;
-    border: 3px solid #7eeaf2;
-    background: #49c4d4;
-}
-
 
     .pokedex .top-header {
         height: 38px;
@@ -286,9 +266,17 @@
 
 
     .pokedex .bottom-bar {
+        width: 210px;
+
+        height: 32px;
+
+        right: 6px;
+
         bottom: 4px;
 
         gap: 5px;
+
+        margin-right: 6px;
     }
 
 
@@ -300,4 +288,3 @@
         font-size: 8px;
     }
 }
-
