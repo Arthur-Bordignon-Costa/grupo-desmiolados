@@ -1,6 +1,7 @@
 /* ========================================
    ÁREA PRINCIPAL
    ======================================== */
+
 .pokedex .main {
     display: flex;
     flex-direction: row;
@@ -283,31 +284,81 @@
     border-radius: 20px;
     overflow: hidden;
 }
-.pokedex .stat-bar span {
+.pokedex .stat-bar progress {
     display: block;
+    width: 100%;
     height: 100%;
+    border: none;
     border-radius: 20px;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
 }
 /* ========================================
    CORES DOS STATUS
    ======================================== */
-.pokedex #hpBar {
-    background-color: #39c96b !important;
+/* ========================================
+   CORES DOS STATUS
+   ======================================== */
+
+.pokedex #hpBar::-webkit-progress-bar {
+    background: #a7dfe6;
+    border-radius: 20px;
 }
-.pokedex #atkBar {
-    background-color: #ef5350 !important;
+
+.pokedex #hpBar::-webkit-progress-value {
+    background-color: #39c96b;
+    border-radius: 20px;
 }
-.pokedex #defBar {
-    background-color: #f6a623 !important;
+
+.pokedex #atkBar::-webkit-progress-bar {
+    background: #a7dfe6;
+    border-radius: 20px;
 }
-.pokedex #spatkBar {
-    background-color: #4385e5 !important;
+
+.pokedex #atkBar::-webkit-progress-value {
+    background-color: #ef5350;
+    border-radius: 20px;
 }
-.pokedex #spdefBar {
-    background-color: #9b59d0 !important;
+
+.pokedex #defBar::-webkit-progress-bar {
+    background: #a7dfe6;
+    border-radius: 20px;
 }
-.pokedex #speedBar {
-    background-color: #e83e8c !important;
+
+.pokedex #defBar::-webkit-progress-value {
+    background-color: #f6a623;
+    border-radius: 20px;
+}
+
+.pokedex #spatkBar::-webkit-progress-bar {
+    background: #a7dfe6;
+    border-radius: 20px;
+}
+
+.pokedex #spatkBar::-webkit-progress-value {
+    background-color: #4385e5;
+    border-radius: 20px;
+}
+
+.pokedex #spdefBar::-webkit-progress-bar {
+    background: #a7dfe6;
+    border-radius: 20px;
+}
+
+.pokedex #spdefBar::-webkit-progress-value {
+    background-color: #9b59d0;
+    border-radius: 20px;
+}
+
+.pokedex #speedBar::-webkit-progress-bar {
+    background: #a7dfe6;
+    border-radius: 20px;
+}
+
+.pokedex #speedBar::-webkit-progress-value {
+    background-color: #e83e8c;
+    border-radius: 20px;
 }
 /* ========================================
    FAIXA CLARA DOS BOTÕES
