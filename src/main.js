@@ -12,36 +12,27 @@ import { verificarProximidadeDeObjs } from './player/proximo.js';
 const cena = createCena();
 const camera = createCamera();
 const renderizador = createRenderizador();
-
 createLights(cena);
-
 const relogio = new THREE.Clock();
-
 let jogador;
 let mapa;
-
 let colisoes = [];
-
 let misturadorAnimacoes;
 let animacaoAndar;
 let animacaoConversar;
-
 const telaPokedex = document.getElementById('pokedex');
 let pokedexAtiva = false;
 
 function ajustarEscalaResponsiva() {
     const larguraTela = window.innerWidth;
-
     if (larguraTela < 800) {
         jogador.scale.setScalar(0.3);
         mapa.scale.set(0.4, 0.5, 0.5);
         jogador.position.set(0.9, 0, 1);
-
     } else if (larguraTela < 1000) {
         jogador.scale.setScalar(0.4);
         mapa.scale.setScalar(0.5);
         jogador.position.set(1, 0, 1);
-
     } else {
         jogador.scale.setScalar(0.5);
         mapa.scale.setScalar(1);
@@ -50,47 +41,34 @@ function ajustarEscalaResponsiva() {
 }
 
 async function carregarModelos() {
-
     const modeloMapa = await loadModel(
         '/assets/models/room-ash.glb',
         cena
     );
-
     mapa = modeloMapa.scene;
     colisoes = criarColisoes(mapa);
-
     const modeloJogador = await loadModel(
         '/assets/models/ash.glb',
         cena
     );
-
     jogador = modeloJogador.scene;
-
     misturadorAnimacoes = new THREE.AnimationMixer(jogador);
-
     configurarAnimacoes(modeloJogador.animations);
-
     ajustarEscalaResponsiva();
-
     console.log('Modelos carregados!');
 }
 
 function configurarAnimacoes(animacoes) {
-
     const animacaoDeAndar = animacoes.find(
         animacao => animacao.name === 'Walking'
     );
-
     const animacaoDeConversar = animacoes.find(
         animacao => animacao.name === 'Talking'
     );
-
-
     if (!animacaoDeAndar || !animacaoDeConversar) {
         console.warn('Animações não encontradas');
         return;
     }
-
     animacaoAndar = misturadorAnimacoes.clipAction(animacaoDeAndar);
     animacaoConversar = misturadorAnimacoes.clipAction(animacaoDeConversar);
     console.log('Animações configuradas!');
@@ -107,7 +85,6 @@ window.addEventListener('keydown', evento => {
     }
 });
 
-
 window.addEventListener('resize', () => {
     renderizador.setSize(window.innerWidth, window.innerHeight);
     if (jogador && mapa) ajustarEscalaResponsiva();
@@ -115,15 +92,10 @@ window.addEventListener('resize', () => {
 
 function animar() {
     requestAnimationFrame(animar);
-
     const delta = relogio.getDelta();
-
     atualizarJogador();
-
     verificarProximidadeDeObjs(jogador, mapa);
-
     if (misturadorAnimacoes) misturadorAnimacoes.update(delta);
-    
     renderizador.render(cena, camera);
 }
 

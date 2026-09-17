@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-br">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./public/assets/img/pokebolaIcon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,108 +10,83 @@
     <link rel="stylesheet" href="./styles/pokedex-main.css">
     <link rel="stylesheet" href="./styles/pokedex.css">
     <link rel="stylesheet" href="./styles/tv.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  </head>
-  <body>
-    <!--TESTE-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
     <div id="tv">
         <div class="tv-content">
             <h1>Pokémon Tv</h1>
         </div>
     </div>
-    <!--TESTE-->
-
     <div class="pokedex" id="pokedex">
-      <div class="top-header">
-          <div class="header-left">Pokedex</div>
+        <div class="top-header">
+            <div class="header-left">Pokedex</div>
 
-          <div class="header-right">
-              <span>Desmiolados</span>
-          </div>
-      </div>
-
-      <div class="main">
-        <div class="left-panel">
-
-          <input
-            type="text"
-            class="search"
-            id="search"
-            placeholder="⌕ Search"
-          >
-
-          <div class="pokemon-list" id="pokemonList"></div>
-
+            <div class="header-right">
+                <span>Desmiolados</span>
+            </div>
         </div>
-        <div class="right-panel">
-
-            <div class="pokemon-title">
-                <span class="id" id="pokemonId">0001</span>
-                <span class="name" id="pokemonName">Bulbasaur</span>
+        <div class="main">
+            <div class="left-panel">
+                <input type="text" class="search" id="search" placeholder="⌕ Search">
+                <div class="pokemon-list" id="pokemonList"></div>
             </div>
-
-            <div class="display">
-
-                <div class="types" id="types"></div>
-
-                <img
-                    id="pokemonImage"
-                    class="pokemon-big"
-                    src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/1.gif"
-                >   
-            </div>
-
-            <div class="stats">
-
-                <h3>Base Stats</h3>
-
-                <div class="stat">
-                    <span class="stat-name">HP</span>
-                    <span class="stat-value" id="hp">45</span>
-                    <div class="stat-bar"><span id="hpBar"></span></div>
+            <div class="right-panel">
+                <div class="pokemon-title">
+                    <span class="id" id="pokemonId">0001</span>
+                    <span class="name" id="pokemonName">Bulbasaur</span>
                 </div>
-
-                <div class="stat">
-                    <span class="stat-name">Atk</span>
-                    <span class="stat-value" id="atk">49</span>
-                    <div class="stat-bar"><span id="atkBar"></span></div>
+                <div class="display">
+                    <div class="types" id="types"></div>
+                    <img id="pokemonImage" class="pokemon-big"
+                        src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/1.gif">
                 </div>
-
-                <div class="stat">
-                    <span class="stat-name">Def</span>
-                    <span class="stat-value" id="def">49</span>
-                    <div class="stat-bar"><span id="defBar"></span></div>
-                </div>
-
-                <div class="stat">
-                    <span class="stat-name">Sp.Atk</span>
-                    <span class="stat-value" id="spatk">65</span>
-                    <div class="stat-bar"><span id="spatkBar"></span></div>
-                </div>
-
-                <div class="stat">
-                    <span class="stat-name">Sp.Def</span>
-                    <span class="stat-value" id="spdef">65</span>
-                    <div class="stat-bar"><span id="spdefBar"></span></div>
-                </div>
-
-                <div class="stat">
-                    <span class="stat-name">Speed</span>
-                    <span class="stat-value" id="speed">45</span>
-                    <div class="stat-bar"><span id="speedBar"></span></div>
+                <div class="stats">
+                    <h3>Base Stats</h3>
+                    <div class="stat">
+                        <span class="stat-name">HP</span>
+                        <span class="stat-value" id="hp">45</span>
+                        <div class="stat-bar"><span id="hpBar"></span></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">Atk</span>
+                        <span class="stat-value" id="atk">49</span>
+                        <div class="stat-bar"><span id="atkBar"></span></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">Def</span>
+                        <span class="stat-value" id="def">49</span>
+                        <div class="stat-bar"><span id="defBar"></span></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">Sp.Atk</span>
+                        <span class="stat-value" id="spatk">65</span>
+                        <div class="stat-bar"><span id="spatkBar"></span></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">Sp.Def</span>
+                        <span class="stat-value" id="spdef">65</span>
+                        <div class="stat-bar"><span id="spdefBar"></span></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">Speed</span>
+                        <span class="stat-value" id="speed">45</span>
+                        <div class="stat-bar"><span id="speedBar"></span></div>
+                    </div>
                 </div>
             </div>
         </div>
-      </div>
-
-      <div class="bottom-bar">
-        <div>(1)</div>
-        <div>(2)</div>
-        <div>(3)</div>
-        <div>(4)</div>
-        <div>(5)</div>
-      </div>
+        <div class="bottom-bar">
+            <div>(1)</div>
+            <div>(2)</div>
+            <div>(3)</div>
+            <div>(4)</div>
+            <div>(5)</div>
+        </div>
     </div>
     <script type="module" src="/src/main.js"></script>
-  </body>
+</body>
+
 </html>
