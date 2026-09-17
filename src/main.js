@@ -22,16 +22,99 @@ let jogador;
 let mapa;
 let colisoes = [];
 
+function atualizarBarrasStatus() {
+
+    const maximo = 255;
+
+    const status = [
+        {
+            valor: document.getElementById('hp'),
+            barra: document.getElementById('hpBar')
+        },
+        {
+            valor: document.getElementById('atk'),
+            barra: document.getElementById('atkBar')
+        },
+        {
+            valor: document.getElementById('def'),
+            barra: document.getElementById('defBar')
+        },
+        {
+            valor: document.getElementById('spatk'),
+            barra: document.getElementById('spatkBar')
+        },
+        {
+            valor: document.getElementById('spdef'),
+            barra: document.getElementById('spdefBar')
+        },
+        {
+            valor: document.getElementById('speed'),
+            barra: document.getElementById('speedBar')
+        }
+    ];
+
+    status.forEach(item => {
+
+        if (!item.valor || !item.barra) return;
+
+        const numero = Number(item.valor.textContent.trim());
+
+        if (Number.isNaN(numero)) return;
+
+        const porcentagem = Math.min(
+            Math.max((numero / maximo) * 100, 0),
+            100
+        );
+
+        item.barra.style.width = `${porcentagem}%`;
+    });
+}
+
+
+
+const observadorStatus = new MutationObserver(() => {
+    atualizarBarrasStatus();
+});
+
+const elementosStatus = [
+    'hp',
+    'atk',
+    'def',
+    'spatk',
+    'spdef',
+    'speed'
+];
+
+elementosStatus.forEach(id => {
+
+    const elemento = document.getElementById(id);
+
+    if (elemento) {
+
+        observadorStatus.observe(elemento, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+    }
+});
+
+
+atualizarBarrasStatus();
+
+
 function ajustarEscalaResponsiva() {
+
     const larguraTela = window.innerWidth;
 
     if (larguraTela < 800) {
+
         jogador.scale.setScalar(0.3);
         mapa.scale.set(0.4, 0.5, 0.5);
         jogador.position.set(0.9, 0, 1);
 
     } else if (larguraTela < 1000) {
-        jogador.scale.setScalar(0.3);
+        jogador.scale.setScalar(0.4);
         mapa.scale.setScalar(0.5);
         jogador.position.set(1, 0, 1);
 
@@ -50,6 +133,7 @@ async function carregarModelos() {
     );
 
     mapa = modeloMapa.scene;
+
     colisoes = criarColisoes(mapa);
 
     const modeloJogador = await loadModel(
@@ -62,13 +146,21 @@ async function carregarModelos() {
     console.log('Modelos carregados!');
 }
 
-
 window.addEventListener('resize', () => {
-    renderizador.setSize(window.innerWidth, window.innerHeight);
-    if (jogador && mapa) ajustarEscalaResponsiva();
+
+    renderizador.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    if (jogador && mapa) {
+
+        ajustarEscalaResponsiva();
+    }
 });
 
 function animar() {
+
     requestAnimationFrame(animar);
 
     const delta = relogio.getDelta();
@@ -80,11 +172,28 @@ function animar() {
     renderizador.render(cena, camera);
 }
 
+
+function atualizarJogador() {
+
+    updatePlayer(
+        jogador,
+        colisoes,
+        animacaoAndar,
+        animacaoConversar
+    );
+}
+
+
 async function iniciarJogo() {
+
     try {
+
         await carregarModelos();
+
         animar();
+
     } catch (erro) {
+
         console.error(
             'Não foi possível carregar os modelos:',
             erro
@@ -102,6 +211,8 @@ const frames = [
 
 let currentFrame = 0;
 setInterval(() => {
+
     document.title = frames[currentFrame];
+
     currentFrame = (currentFrame + 1) % frames.length;
 }, 500);

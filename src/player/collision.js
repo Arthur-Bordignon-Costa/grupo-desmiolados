@@ -53,16 +53,12 @@ export function verificarColisao(player, colisoes) {
 
 
     for (const colisao of colisoes) {
-
         const bateuX =
             playerMaxX > colisao.minX &&
             playerMinX < colisao.maxX;
-
         const bateuZ =
             playerMaxZ > colisao.minZ &&
             playerMinZ < colisao.maxZ;
-
-
         if (bateuX && bateuZ) {
             return true;
         }

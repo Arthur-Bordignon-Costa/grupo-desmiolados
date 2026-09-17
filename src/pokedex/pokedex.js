@@ -38,19 +38,12 @@ export async function carregarListaPokemon() {
 function criarCardPokemon(pokemon) {
 
     const card = document.createElement("div");
-
     card.classList.add("pokemon-card");
-
     card.innerHTML = `
         <span class="pokemon-number">
             ${String(pokemon.id).padStart(4, "0")}
         </span>
-
-        <img src="${pokemon.sprites.front_default}">
-
-        <span class="pokemon-name">
-            ${pokemon.name}
-        </span>
+        <img class="pokemon-card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png">
     `;
     
     card.addEventListener("click", () => {
