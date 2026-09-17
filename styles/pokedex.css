@@ -13,9 +13,11 @@
     transform: translate(-50%, -50%);
 
     width: 45vw;
+
     height: 55vh;
 
     min-width: 700px;
+
     min-height: 500px;
 
     z-index: 1000;
@@ -34,6 +36,7 @@
 
     pointer-events: none;
 }
+
 
 #pokedex.ativo {
     display: flex;
@@ -127,6 +130,7 @@
     z-index: 100;
 }
 
+
 .pokedex .bottom-bar div {
     width: 30px;
 
@@ -153,6 +157,7 @@
     cursor: pointer;
 }
 
+
 .pokedex .bottom-bar div:hover {
     background: #a5eaf5;
 }
@@ -177,16 +182,29 @@
    RESPONSIVIDADE DA JANELA
    ======================================== */
 
+/*
+   Até 800px de largura:
+   a própria janela passa a ocupar
+   praticamente toda a largura disponível.
+
+   IMPORTANTE:
+   o conteúdo interno NÃO é diminuído.
+   O main reorganiza os painéis.
+*/
+
 @media (max-width: 800px) {
 
     #pokedex {
         width: calc(100vw - 20px);
+
         height: calc(100vh - 20px);
 
         min-width: 0;
+
         min-height: 0;
 
         max-width: calc(100vw - 20px);
+
         max-height: calc(100vh - 20px);
 
         border-width: 4px;
@@ -196,41 +214,59 @@
         padding: 4px;
     }
 
+
     .pokedex .top-header {
         height: 42px;
 
         padding: 0 12px;
     }
 
+
     .pokedex .header-left {
         font-size: 16px;
     }
 
+
     .pokedex .header-right {
         font-size: 12px;
+    }
+
+
+    .pokedex .bottom-bar {
+        bottom: 6px;
+
+        gap: 5px;
+    }
+
+
+    .pokedex .bottom-bar div {
+        width: 27px;
+
+        height: 27px;
+
+        font-size: 9px;
     }
 }
 
 
 /* ========================================
-   TELAS PEQUENAS
+   TELAS MUITO PEQUENAS
    ======================================== */
 
 @media (max-width: 550px) {
 
-    #pokedex {
-        width: calc(100vw - 10px);
-        height: calc(100vh - 10px);
+    .pokemon-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
 
-        max-width: calc(100vw - 10px);
-        max-height: calc(100vh - 10px);
+.pokemon-card {
+    aspect-ratio: 1 / 1;
+    border: 3px solid #7eeaf2;
+    background: #49c4d4;
+}
 
-        border-width: 3px;
-
-        border-radius: 10px;
-
-        padding: 3px;
-    }
 
     .pokedex .top-header {
         height: 38px;
@@ -238,13 +274,16 @@
         padding: 0 8px;
     }
 
+
     .pokedex .header-left {
         font-size: 14px;
     }
 
+
     .pokedex .header-right {
         font-size: 10px;
     }
+
 
     .pokedex .bottom-bar {
         bottom: 4px;
@@ -252,11 +291,13 @@
         gap: 5px;
     }
 
+
     .pokedex .bottom-bar div {
         width: 26px;
 
         height: 26px;
 
-        font-size: 9px;
+        font-size: 8px;
     }
 }
+

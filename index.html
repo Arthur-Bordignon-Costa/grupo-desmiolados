@@ -2,34 +2,71 @@
 <html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./public/assets/img/pokebolaIcon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./public/assets/img/pokebolaIcon.png"
+    />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
     <title>POKEDEX</title>
+
     <link rel="stylesheet" href="./styles/pokedex-header.css">
     <link rel="stylesheet" href="./styles/pokedex-main.css">
     <link rel="stylesheet" href="./styles/pokedex.css">
     <link rel="stylesheet" href="./styles/tv.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIlkxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    >
   </head>
+
   <body>
-    <!--TESTE-->
+
     <div id="tv">
-        <div class="tv-content">
-            <h1>Pokémon Tv</h1>
-        </div>
+      <div class="tv-content">
+        <h1>Pokémon Tv</h1>
+      </div>
     </div>
-    <!--TESTE-->
+
 
     <div class="pokedex" id="pokedex">
-      <div class="top-header">
-          <div class="header-left">Pokedex</div>
 
-          <div class="header-right">
-              <span>Desmiolados</span>
-          </div>
+      <!-- ========================================
+           HEADER
+           ======================================== -->
+
+      <div class="top-header">
+
+        <div class="header-left">
+          Pokedex
+        </div>
+
+        <div class="header-right">
+          <span>Desmiolados</span>
+        </div>
+
       </div>
 
+
+      <!-- ========================================
+           ÁREA PRINCIPAL
+           ======================================== -->
+
       <div class="main">
+
+        <!-- ======================================
+             PAINEL ESQUERDO
+             ====================================== -->
+
         <div class="left-panel">
 
           <input
@@ -39,78 +76,625 @@
             placeholder="⌕ Search"
           >
 
-          <div class="pokemon-list" id="pokemonList"></div>
+
+          <!-- ====================================
+               LISTA DOS POKÉMON
+               ==================================== -->
+
+          <div class="pokemon-grid" id="pokemonList">
+
+
+            <!-- POKÉMON 001 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0001
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png"
+                alt="Bulbasaur"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 002 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0002
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png"
+                alt="Ivysaur"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 003 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0003
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png"
+                alt="Venusaur"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 004 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0004
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png"
+                alt="Charmander"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 005 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0005
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png"
+                alt="Charmeleon"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 006 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0006
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png"
+                alt="Charizard"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 007 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0007
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png"
+                alt="Squirtle"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 008 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0008
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/8.png"
+                alt="Wartortle"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 009 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0009
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/9.png"
+                alt="Blastoise"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 010 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0010
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10.png"
+                alt="Caterpie"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 011 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0011
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/11.png"
+                alt="Metapod"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 012 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0012
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/12.png"
+                alt="Butterfree"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 013 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0013
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/13.png"
+                alt="Weedle"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 014 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0014
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/14.png"
+                alt="Kakuna"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 015 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0015
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/15.png"
+                alt="Beedrill"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 016 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0016
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/16.png"
+                alt="Pidgey"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 017 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0017
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/17.png"
+                alt="Pidgeotto"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 018 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0018
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/18.png"
+                alt="Pidgeot"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 019 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0019
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/19.png"
+                alt="Rattata"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 020 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0020
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/20.png"
+                alt="Raticate"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 021 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0021
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/21.png"
+                alt="Spearow"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 022 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0022
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/22.png"
+                alt="Fearow"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 023 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0023
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/23.png"
+                alt="Ekans"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 024 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0024
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/24.png"
+                alt="Arbok"
+              >
+
+            </div>
+
+
+            <!-- POKÉMON 025 -->
+
+            <div class="pokemon-card">
+
+              <span class="pokemon-number">
+                0025
+              </span>
+
+              <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
+                alt="Pikachu"
+              >
+
+            </div>
+
+          </div>
 
         </div>
+
+
+        <!-- ======================================
+             PAINEL DIREITO
+             ====================================== -->
+
         <div class="right-panel">
 
-            <div class="pokemon-title">
-                <span class="id" id="pokemonId">0001</span>
-                <span class="name" id="pokemonName">Bulbasaur</span>
+          <!-- NÚMERO + NOME -->
+
+          <div class="pokemon-title">
+
+            <span class="id" id="pokemonId">
+              0001
+            </span>
+
+            <span class="name" id="pokemonName">
+              Bulbasaur
+            </span>
+
+          </div>
+
+
+          <!-- ====================================
+               POKÉMON EM DESTAQUE
+               AQUI FICA O GIF
+               ==================================== -->
+
+          <div class="display">
+
+            <div
+              class="types"
+              id="types"
+            ></div>
+
+            <img
+              id="pokemonImage"
+              class="pokemon-big"
+              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/1.gif"
+              alt="Bulbasaur"
+            >
+
+          </div>
+
+
+          <!-- ====================================
+               STATUS
+               ==================================== -->
+
+          <div class="stats">
+
+            <h3>
+              Base Stats
+            </h3>
+
+
+            <div class="stat">
+
+              <span class="stat-name">
+                HP
+              </span>
+
+              <span
+                class="stat-value"
+                id="hp"
+              >
+                45
+              </span>
+
+              <div class="stat-bar">
+                <span id="hpBar"></span>
+              </div>
+
             </div>
 
-            <div class="display">
 
-                <div class="types" id="types"></div>
+            <div class="stat">
 
-                <img
-                    id="pokemonImage"
-                    class="pokemon-big"
-                    src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/1.gif"
-                >   
+              <span class="stat-name">
+                Atk
+              </span>
+
+              <span
+                class="stat-value"
+                id="atk"
+              >
+                49
+              </span>
+
+              <div class="stat-bar">
+                <span id="atkBar"></span>
+              </div>
+
             </div>
 
-            <div class="stats">
 
-                <h3>Base Stats</h3>
+            <div class="stat">
 
-                <div class="stat">
-                    <span class="stat-name">HP</span>
-                    <span class="stat-value" id="hp">45</span>
-                    <div class="stat-bar"><span id="hpBar"></span></div>
-                </div>
+              <span class="stat-name">
+                Def
+              </span>
 
-                <div class="stat">
-                    <span class="stat-name">Atk</span>
-                    <span class="stat-value" id="atk">49</span>
-                    <div class="stat-bar"><span id="atkBar"></span></div>
-                </div>
+              <span
+                class="stat-value"
+                id="def"
+              >
+                49
+              </span>
 
-                <div class="stat">
-                    <span class="stat-name">Def</span>
-                    <span class="stat-value" id="def">49</span>
-                    <div class="stat-bar"><span id="defBar"></span></div>
-                </div>
+              <div class="stat-bar">
+                <span id="defBar"></span>
+              </div>
 
-                <div class="stat">
-                    <span class="stat-name">Sp.Atk</span>
-                    <span class="stat-value" id="spatk">65</span>
-                    <div class="stat-bar"><span id="spatkBar"></span></div>
-                </div>
-
-                <div class="stat">
-                    <span class="stat-name">Sp.Def</span>
-                    <span class="stat-value" id="spdef">65</span>
-                    <div class="stat-bar"><span id="spdefBar"></span></div>
-                </div>
-
-                <div class="stat">
-                    <span class="stat-name">Speed</span>
-                    <span class="stat-value" id="speed">45</span>
-                    <div class="stat-bar"><span id="speedBar"></span></div>
-                </div>
             </div>
+
+
+            <div class="stat">
+
+              <span class="stat-name">
+                Sp.Atk
+              </span>
+
+              <span
+                class="stat-value"
+                id="spatk"
+              >
+                65
+              </span>
+
+              <div class="stat-bar">
+                <span id="spatkBar"></span>
+              </div>
+
+            </div>
+
+
+            <div class="stat">
+
+              <span class="stat-name">
+                Sp.Def
+              </span>
+
+              <span
+                class="stat-value"
+                id="spdef"
+              >
+                65
+              </span>
+
+              <div class="stat-bar">
+                <span id="spdefBar"></span>
+              </div>
+
+            </div>
+
+
+            <div class="stat">
+
+              <span class="stat-name">
+                Speed
+              </span>
+
+              <span
+                class="stat-value"
+                id="speed"
+              >
+                45
+              </span>
+
+              <div class="stat-bar">
+                <span id="speedBar"></span>
+              </div>
+
+            </div>
+
+          </div>
+          <div class="bottom-bar">
+
+  <button class="bottom-button" type="button">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png" alt="Informações">
+  </button>
+
+  <button class="bottom-button" type="button">
+    <img src="https://cdn-icons-png.flaticon.com/512/2099/2099058.png" alt="Habilidades">
+  </button>
+
+  <button class="bottom-button" type="button">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png" alt="Estatísticas">
+  </button>
+
+  <button class="bottom-button" type="button">
+    <img src="https://cdn-icons-png.flaticon.com/512/126/126472.png" alt="Lista">
+  </button>
+
+  <button class="bottom-button" type="button">
+    <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" alt="Itens">
+  </button>
+
+</div>
+
         </div>
+             
+
       </div>
 
-      <div class="bottom-bar">
-        <div>(1)</div>
-        <div>(2)</div>
-        <div>(3)</div>
-        <div>(4)</div>
-        <div>(5)</div>
-      </div>
-    </div>
-    <script type="module" src="/src/main.js"></script>
+    <script
+      type="module"
+      src="/src/main.js"
+    ></script>
+
   </body>
 </html>
