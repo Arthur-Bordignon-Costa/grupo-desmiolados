@@ -90,3 +90,47 @@ function mostrarPokemon(pokemon) {
     statDefEspecialProgress.value = specialDefense;
     statVelocidadeProgress.value = speed;
 }
+
+const btnInfo = document.querySelector('.bottom-info');
+const btnAtq = document.querySelector('.bottom-atq');
+const btnStats = document.querySelector('.bottom-stats');
+const btnEvol = document.querySelector('.bottom-evol');
+const divStats = document.querySelector('.stats');
+let pokemonAtualId = 1; 
+const statusOriginaisHTML = divStats.innerHTML;
+
+btnInfo.addEventListener('click', async () => {
+    try {
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemonAtualId}`);
+        if (!response.ok) throw new Error('Erro ao buscar as informações da espécie');
+        const data = await response.json();
+        const historia = data.flavor_text_entries.find(
+            entry => entry.language.name === 'en' || entry.language.name === 'es'
+        );
+        if (historia) {
+            const textoLimpo = historia.flavor_text.replace(/[\n\f\r]/g, ' ');
+            divStats.innerHTML = `
+                <h3>História</h3>
+                <p style="font-size: 13px; color: #164e5a; text-align: justify; line-height: 1.4; margin-top: 10px;">
+                    ${textoLimpo}
+                </p>
+            `;
+        } else {
+            divStats.innerHTML = `<h3>História</h3><p>História não encontrada para este Pokémon.</p>`;
+        }
+    } catch (error) {
+        console.error('Deu erro ao puxar a história:', error);
+    }
+});
+
+btnAtq.addEventListener('click', () => {
+    
+});
+
+btnStats.addEventListener('click', () => {
+    divStats.innerHTML = statusOriginaisHTML;
+});
+
+btnEvol.addEventListener('click', () => {
+
+});
