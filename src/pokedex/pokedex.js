@@ -21,7 +21,7 @@ function alternarPokedex() {
 
 export async function carregarListaPokemon() {
     const resposta = await fetch(
-        "https://pokeapi.co/api/v2/pokemon?limit=50"
+        "https://pokeapi.co/api/v2/pokemon?limit=51"
     );
     const dados = await resposta.json();
     for (const pokemon of dados.results) {
@@ -98,6 +98,21 @@ const btnEvol = document.querySelector('.bottom-evol');
 const divStats = document.querySelector('.stats');
 let pokemonAtualId = 1; 
 const statusOriginaisHTML = divStats.innerHTML;
+const cartoesPokemon = document.querySelectorAll('.pokemon-card');
+
+cartoesPokemon.forEach(cartao => {
+    cartao.addEventListener('click', () => {
+        cartoesPokemon.forEach(c => c.classList.remove('ativo'));
+        cartao.classList.add('ativo');
+        const numeroElemento = cartao.querySelector('.pokemon-number');
+        if (numeroElemento) {
+            pokemonAtualId = parseInt(numeroElemento.innerText, 10);
+            console.log("Novo Pokémon selecionado: ID", pokemonAtualId);
+        }
+        const btnStatus = document.querySelector('.bottom-status');
+        if (btnStatus) btnStatus.click(); 
+    });
+});
 
 btnInfo.addEventListener('click', async () => {
     try {
