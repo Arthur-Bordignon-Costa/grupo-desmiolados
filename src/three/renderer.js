@@ -10,8 +10,6 @@ export function createRenderizador() {
         window.innerHeight
     );
 
-
     document.body.appendChild(renderizador.domElement);
-
     return renderizador;
 }

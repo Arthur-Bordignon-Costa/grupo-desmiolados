@@ -7,7 +7,6 @@ import { createLights } from './three/lights.js';
 import { loadModel } from './three/loader.js';
 import { updatePlayer } from './player/movement.js';
 import { criarColisoes } from './player/collision.js';
-import { verificarProximidadeDeObjs } from './player/proximo.js';
 import { carregarListaPokemon } from './pokedex/pokedex.js';
 import { configurarAnimacoes, animacaoAndar, animacaoConversar, misturadorAnimacoes } from './player/animacoes.js';
 
@@ -23,11 +22,9 @@ let mapa;
 let colisoes = [];
 
 function ajustarEscalaResponsiva() {
-
     const larguraTela = window.innerWidth;
 
     if (larguraTela < 800) {
-
         jogador.scale.setScalar(0.3);
         mapa.scale.set(0.4, 0.5, 0.5);
         jogador.position.set(0.9, 0, 1);
@@ -36,7 +33,6 @@ function ajustarEscalaResponsiva() {
         jogador.scale.setScalar(0.4);
         mapa.scale.setScalar(0.5);
         jogador.position.set(1, 0, 1);
-
     } else {
         jogador.scale.setScalar(0.5);
         mapa.scale.setScalar(1);
@@ -85,7 +81,6 @@ function animar() {
     const delta = relogio.getDelta();
 
     updatePlayer(jogador,colisoes,animacaoAndar,animacaoConversar);
-    verificarProximidadeDeObjs(jogador, mapa);
     if (misturadorAnimacoes) misturadorAnimacoes.update(delta);
     
     renderizador.render(cena, camera);
@@ -106,13 +101,9 @@ function atualizarJogador() {
 async function iniciarJogo() {
 
     try {
-
         await carregarModelos();
-
         animar();
-
     } catch (erro) {
-
         console.error(
             'Não foi possível carregar os modelos:',
             erro

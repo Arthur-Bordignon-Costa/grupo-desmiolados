@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="./public/assets/img/pokebolaIcon.png" />
@@ -14,6 +15,7 @@
 </head>
 
 <body>
+
   <div id="controls">
     <div id="up-control">
       <span>W</span>
@@ -35,26 +37,22 @@
     <img style="width: 80px;" src="./public/assets/img/pokedex.png" alt="">
   </div>
 
-  <div id="tv">
-    <div class="tv-content">
-      <span>Ligar</span>
-    </div>
-  </div>
-
   <div class="pokedex" id="pokedex">
     <div class="top-header">
       <div class="header-left">
         Pokedex
       </div>
       <div class="header-right">
-        <span>Desmiolados</span>
+        <button type="button" id="buttonFecharPokedex">
+          <img src="./public/assets/img/iconSair.png" alt="">
+        </button>
       </div>
     </div>
     <div class="main">
       <div class="left-panel">
-        <input type="text" class="search" id="search" placeholder="⌕ Search">
+        <input type="text" class="search" id="search" placeholder="⌕ Pesquisar">
         <div class="pokemon-grid" id="pokemonList">
-          
+
         </div>
       </div>
       <div class="right-panel">
@@ -73,84 +71,82 @@
             alt="Bulbasaur">
         </div>
         <div class="stats">
-  <h3>
-    Base Stats
-  </h3>
+          <h3>
+            Atributos Base
+          </h3>
 
-  <div class="stat">
-    <span class="stat-name">
-      HP
-    </span>
-    <span class="stat-value" id="hp">
-      45
-    </span>
-    <div class="stat-bar">
-      <progress id="hpBar" value="45" max="100"></progress>
-    </div>
-  </div>
+          <div class="stat">
+            <span class="stat-name">
+              HP
+            </span>
+            <span class="stat-value" id="hp">
+              45
+            </span>
+            <div class="stat-bar">
+              <progress id="hpBar" value="45" max="100"></progress>
+            </div>
+          </div>
 
-  <div class="stat">
-    <span class="stat-name">
-      Atk
-    </span>
-    <span class="stat-value" id="atk">
-      49
-    </span>
-    <div class="stat-bar">
-      <progress id="atkBar" value="49" max="100"></progress>
-    </div>
-  </div>
+          <div class="stat">
+            <span class="stat-name">
+              Atk
+            </span>
+            <span class="stat-value" id="atk">
+              49
+            </span>
+            <div class="stat-bar">
+              <progress id="atkBar" value="49" max="100"></progress>
+            </div>
+          </div>
 
-  <div class="stat">
-    <span class="stat-name">
-      Def
-    </span>
-    <span class="stat-value" id="def">
-      49
-    </span>
-    <div class="stat-bar">
-      <progress id="defBar" value="49" max="100"></progress>
-    </div>
-  </div>
+          <div class="stat">
+            <span class="stat-name">
+              Def
+            </span>
+            <span class="stat-value" id="def">
+              49
+            </span>
+            <div class="stat-bar">
+              <progress id="defBar" value="49" max="100"></progress>
+            </div>
+          </div>
 
-  <div class="stat">
-    <span class="stat-name">
-      Sp.Atk
-    </span>
-    <span class="stat-value" id="spatk">
-      65
-    </span>
-    <div class="stat-bar">
-      <progress id="spatkBar" value="65" max="100"></progress>
-    </div>
-  </div>
+          <div class="stat">
+            <span class="stat-name">
+              Sp.Atk
+            </span>
+            <span class="stat-value" id="spatk">
+              65
+            </span>
+            <div class="stat-bar">
+              <progress id="spatkBar" value="65" max="100"></progress>
+            </div>
+          </div>
 
-  <div class="stat">
-    <span class="stat-name">
-      Sp.Def
-    </span>
-    <span class="stat-value" id="spdef">
-      65
-    </span>
-    <div class="stat-bar">
-      <progress id="spdefBar" value="65" max="100"></progress>
-    </div>
-  </div>
+          <div class="stat">
+            <span class="stat-name">
+              Sp.Def
+            </span>
+            <span class="stat-value" id="spdef">
+              65
+            </span>
+            <div class="stat-bar">
+              <progress id="spdefBar" value="65" max="100"></progress>
+            </div>
+          </div>
 
-  <div class="stat">
-    <span class="stat-name">
-      Speed
-    </span>
-    <span class="stat-value" id="speed">
-      45
-    </span>
-    <div class="stat-bar">
-      <progress id="speedBar" value="45" max="100"></progress>
-    </div>
-  </div>
-</div>
-
-
+          <div class="stat">
+            <span class="stat-name">
+              Speed
+            </span>
+            <span class="stat-value" id="speed">
+              45
+            </span>
+            <div class="stat-bar">
+              <progress id="speedBar" value="45" max="100"></progress>
+            </div>
+          </div>
+        </div>
 
         <button class="bottom-button" type="button">
           <img src="https://img.icons8.com/?size=64&id=53474&format=png" alt="Informações">
