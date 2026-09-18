@@ -105,7 +105,6 @@ const btnStats = document.querySelector('.bottom-stats');
 const btnEvol = document.querySelector('.bottom-evol');
 const divStats = document.querySelector('.stats');
 let pokemonAtualId = 1; 
-const statusOriginaisHTML = divStats.innerHTML;
 const pokemonGrid = document.querySelector('.pokemon-grid');
 
 pokemonGrid.addEventListener('click', (event) => {
@@ -180,8 +179,60 @@ btnAtq.addEventListener('click', async () => {
     }
 });
 
-btnStats.addEventListener('click', () => {
-    divStats.innerHTML = statusOriginaisHTML;
+btnStats.addEventListener('click', async () => {
+    try {
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonAtualId}`);
+        if (!response.ok) throw new Error('Erro ao buscar os status');
+        const data = await response.json();
+        const hp = data.stats[0].base_stat;
+        const atk = data.stats[1].base_stat;
+        const def = data.stats[2].base_stat;
+        const spatk = data.stats[3].base_stat;
+        const spdef = data.stats[4].base_stat;
+        const speed = data.stats[5].base_stat;
+        divStats.innerHTML = `
+            <h3>Base Stats</h3>
+            
+            <div class="stat">
+                <span class="stat-name">HP</span>
+                <span class="stat-value">${hp}</span>
+                <div class="stat-bar"><progress id="hpBar" value="${hp}" max="255"></progress></div>
+            </div>
+            
+            <div class="stat">
+                <span class="stat-name">Atk</span>
+                <span class="stat-value">${atk}</span>
+                <div class="stat-bar"><progress id="atkBar" value="${atk}" max="255"></progress></div>
+            </div>
+            
+            <div class="stat">
+                <span class="stat-name">Def</span>
+                <span class="stat-value">${def}</span>
+                <div class="stat-bar"><progress id="defBar" value="${def}" max="255"></progress></div>
+            </div>
+            
+            <div class="stat">
+                <span class="stat-name">Sp.Atk</span>
+                <span class="stat-value">${spatk}</span>
+                <div class="stat-bar"><progress id="spatkBar" value="${spatk}" max="255"></progress></div>
+            </div>
+            
+            <div class="stat">
+                <span class="stat-name">Sp.Def</span>
+                <span class="stat-value">${spdef}</span>
+                <div class="stat-bar"><progress id="spdefBar" value="${spdef}" max="255"></progress></div>
+            </div>
+            
+            <div class="stat">
+                <span class="stat-name">Speed</span>
+                <span class="stat-value">${speed}</span>
+                <div class="stat-bar"><progress id="speedBar" value="${speed}" max="255"></progress></div>
+            </div>
+        `;
+    } catch (error) {
+        console.error('Erro ao recriar os status:', error);
+        divStats.innerHTML = `<h3>Base Stats</h3><p>Erro ao carregar os status.</p>`;
+    }
 });
 
 btnEvol.addEventListener('click', async () => {
