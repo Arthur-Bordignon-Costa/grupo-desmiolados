@@ -104,9 +104,10 @@ btnInfo.addEventListener('click', async () => {
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemonAtualId}`);
         if (!response.ok) throw new Error('Erro ao buscar as informações da espécie');
         const data = await response.json();
-        const historia = data.flavor_text_entries.find(
+        const historia = data.flavor_text_entries.filter(
             entry => entry.language.name === 'en' || entry.language.name === 'es'
         );
+        console.log(historia[0].flavor_text)
         if (historia) {
             const textoLimpo = historia.flavor_text.replace(/[\n\f\r]/g, ' ');
             divStats.innerHTML = `
