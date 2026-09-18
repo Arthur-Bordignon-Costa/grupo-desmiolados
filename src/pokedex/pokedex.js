@@ -98,20 +98,23 @@ const btnEvol = document.querySelector('.bottom-evol');
 const divStats = document.querySelector('.stats');
 let pokemonAtualId = 1; 
 const statusOriginaisHTML = divStats.innerHTML;
-const cartoesPokemon = document.querySelectorAll('.pokemon-card');
+const pokemonGrid = document.querySelector('.pokemon-grid');
 
-cartoesPokemon.forEach(cartao => {
-    cartao.addEventListener('click', () => {
-        cartoesPokemon.forEach(c => c.classList.remove('ativo'));
-        cartao.classList.add('ativo');
-        const numeroElemento = cartao.querySelector('.pokemon-number');
+pokemonGrid.addEventListener('click', (event) => {
+    const cartaoClicado = event.target.closest('.pokemon-card');
+    if (cartaoClicado) {
+        document.querySelectorAll('.pokemon-card').forEach(c => c.classList.remove('ativo'));
+        cartaoClicado.classList.add('ativo');
+        const numeroElemento = cartaoClicado.querySelector('.pokemon-number');
         if (numeroElemento) {
             pokemonAtualId = parseInt(numeroElemento.innerText, 10);
             console.log("Novo Pokémon selecionado: ID", pokemonAtualId);
+            const btnInfo = document.querySelector('.bottom-info');
+            if (btnInfo) {
+                btnInfo.click();
+            }
         }
-        const btnStatus = document.querySelector('.bottom-status');
-        if (btnStatus) btnStatus.click(); 
-    });
+    }
 });
 
 btnInfo.addEventListener('click', async () => {
