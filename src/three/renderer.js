@@ -4,7 +4,7 @@ export function createRenderizador() {
     const renderizador = new THREE.WebGLRenderer({
         antialias: true
     });
-    renderizador.setSize( 
+    renderizador.setSize(
         window.innerWidth,
         window.innerHeight
     );

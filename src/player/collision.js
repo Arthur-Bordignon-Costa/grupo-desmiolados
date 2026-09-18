@@ -14,6 +14,7 @@ const objetosSolidos = [
 const colisoes = [];
 
 export function criarColisoes(mapa) {
+
     mapa.traverse((obj) => {
         if (!obj.isMesh) return; 
         const ehMovel = objetosSolidos

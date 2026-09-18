@@ -25,5 +25,4 @@ export function verificarProximidadeDeObjs(player, mapa) {
     }else{
         tvElement.classList.remove('ativo');
     }
-
 }

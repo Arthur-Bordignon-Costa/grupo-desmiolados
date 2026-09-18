@@ -7,7 +7,6 @@ import { createLights } from './three/lights.js';
 import { loadModel } from './three/loader.js';
 import { updatePlayer } from './player/movement.js';
 import { criarColisoes } from './player/collision.js';
-import { verificarProximidadeDeObjs } from './player/proximo.js';
 import { carregarListaPokemon } from './pokedex/pokedex.js';
 import { configurarAnimacoes, animacaoAndar, animacaoConversar, misturadorAnimacoes } from './player/animacoes.js';
 
@@ -43,7 +42,6 @@ async function carregarModelos() {
         cena
     );
     mapa = modeloMapa.scene;
-
     colisoes = criarColisoes(mapa);
     const modeloJogador = await loadModel(
         '/assets/models/ash.glb',
@@ -59,59 +57,26 @@ async function carregarModelos() {
     console.log('Modelos carregados!');
 }
 
-function configurarAnimacoes(animacoes) {
-
-    const animacaoDeAndar = animacoes.find(
-        animacao => animacao.name === 'Walking'
-    );
-
-    const animacaoDeConversar = animacoes.find(
-        animacao => animacao.name === 'Talking'
-    );
-
-
-    if (!animacaoDeAndar || !animacaoDeConversar) {
-        console.warn('Animações não encontradas');
-        return;
-    }
-
-    animacaoAndar = misturadorAnimacoes.clipAction(animacaoDeAndar);
-    animacaoConversar = misturadorAnimacoes.clipAction(animacaoDeConversar);
-    console.log('Animações configuradas!');
-}
-
-function alternarPokedex() {
-    pokedexAtiva = !pokedexAtiva;
-    telaPokedex.classList.toggle('ativo',pokedexAtiva);
-}
-
-window.addEventListener('keydown', evento => {
-    if (evento.key.toLowerCase() === 'e') {
-        alternarPokedex();
-    }
-});
-
-
 window.addEventListener('resize', () => {
-    renderizador.setSize(window.innerWidth, window.innerHeight);
-    if (jogador && mapa) ajustarEscalaResponsiva();
+    renderizador.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+    if (jogador && mapa) {
+        ajustarEscalaResponsiva();
+    }
 });
 
 function animar() {
-
     requestAnimationFrame(animar);
     const delta = relogio.getDelta();
-
-    atualizarJogador();
-
-    verificarProximidadeDeObjs(jogador, mapa);
+    updatePlayer(jogador,colisoes,animacaoAndar,animacaoConversar);
     if (misturadorAnimacoes) misturadorAnimacoes.update(delta);
     renderizador.render(cena, camera);
 }
 
 
 function atualizarJogador() {
-
     updatePlayer(
         jogador,
         colisoes,
@@ -132,6 +97,7 @@ async function iniciarJogo() {
         );
     }
 }
+
 iniciarJogo();
 carregarListaPokemon();
 
