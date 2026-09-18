@@ -109,9 +109,9 @@ pokemonGrid.addEventListener('click', (event) => {
         if (numeroElemento) {
             pokemonAtualId = parseInt(numeroElemento.innerText, 10);
             console.log("Novo Pokémon selecionado: ID", pokemonAtualId);
-            const btnInfo = document.querySelector('.bottom-info');
-            if (btnInfo) {
-                btnInfo.click();
+            const btnStats = document.querySelector('.bottom-stats');
+            if (btnStats) {
+                btnStats.click();
             }
         }
     }
