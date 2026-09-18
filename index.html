@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-br">
 
+
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="./public/assets/img/pokebolaIcon.png" />
@@ -15,6 +16,7 @@
 </head>
 
 <body>
+
   <div id="controls">
     <div id="up-control">
       <span>W</span>
@@ -45,12 +47,14 @@
         Pokedex
       </div>
       <div class="header-right">
-        <span>Desmiolados</span>
+        <button type="button" id="buttonFecharPokedex">
+          <img src="./public/assets/img/iconSair.png" alt="">
+        </button>
       </div>
     </div>
     <div class="main">
       <div class="left-panel">
-        <input type="text" class="search" id="search" placeholder="⌕ Search">
+        <input type="text" class="search" id="search" placeholder="⌕ Pesquisar">
         <div class="pokemon-grid" id="pokemonList">
         </div>
       </div>

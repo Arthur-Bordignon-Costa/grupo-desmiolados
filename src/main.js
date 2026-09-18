@@ -7,7 +7,6 @@ import { createLights } from './three/lights.js';
 import { loadModel } from './three/loader.js';
 import { updatePlayer } from './player/movement.js';
 import { criarColisoes } from './player/collision.js';
-import { verificarProximidadeDeObjs } from './player/proximo.js';
 import { carregarListaPokemon } from './pokedex/pokedex.js';
 import { configurarAnimacoes, animacaoAndar, animacaoConversar, misturadorAnimacoes } from './player/animacoes.js';
 
@@ -68,7 +67,6 @@ function animar() {
     requestAnimationFrame(animar);
     const delta = relogio.getDelta();
     updatePlayer(jogador,colisoes,animacaoAndar,animacaoConversar);
-    verificarProximidadeDeObjs(jogador, mapa);
     if (misturadorAnimacoes) misturadorAnimacoes.update(delta);
     renderizador.render(cena, camera);
 }

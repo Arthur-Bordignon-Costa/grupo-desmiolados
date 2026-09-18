@@ -12,7 +12,7 @@
     background: #1599b5;
     overflow-y: auto;
     overflow-x: hidden;
-
+    border-radius: 0 0 10px 10px;
 }
 
 .pokedex .left-panel {
@@ -107,7 +107,7 @@
 
 .pokedex .right-panel {
     position: relative;
-    width: 65%;
+    width: 64%;
     height: 100%;
     background: #49c4d4;
     border: 3px solid #0b7285;
@@ -198,6 +198,7 @@
     height: 175px;
     overflow: hidden;
 }
+
 
 .pokedex .stats h3 {
     margin: 0 0 5px 0;
@@ -388,6 +389,7 @@
     opacity: 1;
     transform: scale(1.05);
 }
+
 
 @media (max-width: 800px) {
 

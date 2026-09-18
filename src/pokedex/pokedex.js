@@ -1,11 +1,16 @@
 const buttonPokedex = document.getElementById('button-pokedex');
 const pokemonList = document.getElementById("pokemonList");
 const telaPokedex = document.getElementById('pokedex');
+const buttonFecharPokedex = document.getElementById('buttonFecharPokedex');
 
 let pokedexAtiva = false;
 
 window.addEventListener('keydown', evento => {
-    if (evento.key.toLowerCase() === 'p') {
+    if(evento.key.toLowerCase() === 'p' && !pokedexAtiva) {
+        alternarPokedex();
+    }
+
+    if(evento.key === 'Escape' && pokedexAtiva) {
         alternarPokedex();
     }
 });
@@ -14,6 +19,9 @@ buttonPokedex.addEventListener('click', () => {
     alternarPokedex();
 });
 
+buttonFecharPokedex.addEventListener('click', () => {
+    alternarPokedex();
+});
 function alternarPokedex() {
     pokedexAtiva = !pokedexAtiva;
     telaPokedex.classList.toggle('ativo', pokedexAtiva);
