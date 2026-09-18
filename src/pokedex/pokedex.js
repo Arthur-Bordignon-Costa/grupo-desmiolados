@@ -104,23 +104,28 @@ btnInfo.addEventListener('click', async () => {
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemonAtualId}`);
         if (!response.ok) throw new Error('Erro ao buscar as informações da espécie');
         const data = await response.json();
-        const historia = data.flavor_text_entries.filter(
-            entry => entry.language.name === 'en' || entry.language.name === 'es'
-        );
-        console.log(historia[0].flavor_text)
-        if (historia) {
-            const textoLimpo = historia.flavor_text.replace(/[\n\f\r]/g, ' ');
-            divStats.innerHTML = `
-                <h3>História</h3>
-                <p style="font-size: 13px; color: #164e5a; text-align: justify; line-height: 1.4; margin-top: 10px;">
-                    ${textoLimpo}
-                </p>
+        const todasHistorias = data.flavor_text_entries.filter(entry => entry.language.name === 'en');
+        if (todasHistorias.length > 0) {
+            const textosLimpos = todasHistorias.map(entry => entry.flavor_text.replace(/[\n\f\r]/g, ' '));
+            const historiasUnicas = [...new Set(textosLimpos)];
+            let htmlConteudo = `
+                <h3 style="margin-bottom: 5px;">Histórias da Pokédex</h3>
+                <div style="overflow-y: auto; height: 130px; padding-right: 5px;">
             `;
+            historiasUnicas.forEach(texto => {
+                htmlConteudo += `
+                    <p style="font-size: 11px; color: #164e5a; text-align: justify; line-height: 1.4; margin-bottom: 10px; border-bottom: 1px solid #a7dfe6; padding-bottom: 5px;">
+                        ${texto}
+                    </p>
+                `;
+            });
+            htmlConteudo += `</div>`;
+            divStats.innerHTML = htmlConteudo;
         } else {
-            divStats.innerHTML = `<h3>História</h3><p>História não encontrada para este Pokémon.</p>`;
+            divStats.innerHTML = `<h3>Histórias</h3><p>Nenhuma história encontrada.</p>`;
         }
-    } catch (error) {
-        console.error('Deu erro ao puxar a história:', error);
+        } catch (error) {
+        console.error('Erro ao obter as histórias:', error);
     }
 });
 
