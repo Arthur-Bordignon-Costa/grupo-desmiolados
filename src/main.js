@@ -19,11 +19,6 @@ const relogio = new THREE.Clock();
 let jogador;
 let mapa;
 let colisoes = [];
-let misturadorAnimacoes;
-let animacaoAndar;
-let animacaoConversar;
-const telaPokedex = document.getElementById('pokedex');
-let pokedexAtiva = false;
 
 function ajustarEscalaResponsiva() {
     const larguraTela = window.innerWidth;
