@@ -129,14 +129,75 @@ btnInfo.addEventListener('click', async () => {
     }
 });
 
-btnAtq.addEventListener('click', () => {
-    
+btnAtq.addEventListener('click', async () => {
+    try {
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonAtualId}`);
+        if (!response.ok) throw new Error('Erro ao buscar ataques');
+        const data = await response.json();
+        const ataques = data.moves.map(m => m.move.name.replace('-', ' '));
+        let htmlConteudo = `
+            <h3 style="margin-bottom: 5px;">Ataques (Moves)</h3>
+            <div style="overflow-y: auto; height: 130px; padding-right: 5px; display: flex; flex-wrap: wrap; gap: 5px;">
+        `;
+        ataques.forEach(ataque => {
+            htmlConteudo += `
+                <span style="background: #a7dfe6; color: #164e5a; padding: 2px 6px; border-radius: 4px; font-size: 11px; text-transform: capitalize; border: 1px solid #168ca2;">
+                    ${ataque}
+                </span>
+            `;
+        });
+        htmlConteudo += `</div>`;
+        divStats.innerHTML = htmlConteudo;
+    } catch (error) {
+        console.error('Erro ao obter ataques:', error);
+        divStats.innerHTML = `<h3>Ataques</h3><p>Erro ao carregar os ataques.</p>`;
+    }
 });
 
 btnStats.addEventListener('click', () => {
     divStats.innerHTML = statusOriginaisHTML;
 });
 
-btnEvol.addEventListener('click', () => {
-
+btnEvol.addEventListener('click', async () => {
+    try {
+        const resPokemon = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonAtualId}`);
+        const dataPokemon = await resPokemon.json();
+        const alturaMetros = (dataPokemon.height / 10).toFixed(2);
+        const pesoKg = (dataPokemon.weight / 10).toFixed(1);
+        const resSpecies = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemonAtualId}`);
+        const dataSpecies = await resSpecies.json();
+        const resEvol = await fetch(dataSpecies.evolution_chain.url);
+        const dataEvol = await resEvol.json();
+        let cadeiaEvolucao = [];
+        let chainData = dataEvol.chain;
+        while (chainData && chainData.species) {
+            cadeiaEvolucao.push(chainData.species.name);
+            chainData = chainData.evolves_to[0];
+        }
+        const textoEvolucao = cadeiaEvolucao.map(nome => 
+            `<span style="text-transform: capitalize; font-weight: bold;">${nome}</span>`
+        ).join(' ➔ ');
+        divStats.innerHTML = `
+            <h3 style="margin-bottom: 8px;">Dados & Evolução</h3>
+            <div style="overflow-y: auto; height: 130px; padding-right: 5px; color: #164e5a; font-size: 12px;">
+                <div style="display: flex; gap: 15px; margin-bottom: 12px; border-bottom: 2px solid #a7dfe6; padding-bottom: 8px;">
+                    <div>
+                        <strong>Altura:</strong> ${alturaMetros} m
+                    </div>
+                    <div>
+                        <strong>Peso:</strong> ${pesoKg} kg
+                    </div>
+                </div>
+                <div>
+                    <strong style="display: block; margin-bottom: 5px;">Cadeia Evolutiva:</strong>
+                    <div style="background: #a7dfe6; padding: 8px; border-radius: 6px; text-align: center; border: 1px solid #168ca2;">
+                        ${textoEvolucao}
+                    </div>
+                </div>
+            </div>
+        `;
+    } catch (error) {
+        console.error('Erro ao obter evoluções e medidas:', error);
+        divStats.innerHTML = `<h3>Dados & Evolução</h3><p>Erro ao carregar os dados.</p>`;
+    }
 });
