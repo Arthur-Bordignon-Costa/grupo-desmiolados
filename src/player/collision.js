@@ -14,44 +14,30 @@ const objetosSolidos = [
 const colisoes = [];
 
 export function criarColisoes(mapa) {
-    
+
     mapa.traverse((obj) => {
-
         if (!obj.isMesh) return; 
-
         const ehMovel = objetosSolidos
         .some(nome => obj.name.startsWith(nome));
-
         if (!ehMovel) return;
-
         const box = new THREE.Box3().setFromObject(obj);
-
         colisoes.push({
             minX: box.min.x,
             maxX: box.max.x,
-
             minZ: box.min.z,
             maxZ: box.max.z
         });
-
         console.log('Colisão:', obj.name);
     });
-
     return colisoes;
 }
 
-
 export function verificarColisao(player, colisoes) {
-
     const tamanho = 0.25;
-
     const playerMinX = player.position.x - tamanho;
     const playerMaxX = player.position.x + tamanho;
-
     const playerMinZ = player.position.z - tamanho;
     const playerMaxZ = player.position.z + tamanho;
-
-
     for (const colisao of colisoes) {
         const bateuX =
             playerMaxX > colisao.minX &&
@@ -63,6 +49,5 @@ export function verificarColisao(player, colisoes) {
             return true;
         }
     }
-
     return false;
 }

@@ -7,9 +7,7 @@ export function createCamera() {
         0.9,
         1000
     );
-
-    camera.position.set(0, 6, 4); // posiciona a camera
-    camera.lookAt(-0.03, 0, 0) // gira a camera
-
+    camera.position.set(0, 6, 4); 
+    camera.lookAt(-0.03, 0, 0) 
     return camera;
 }
