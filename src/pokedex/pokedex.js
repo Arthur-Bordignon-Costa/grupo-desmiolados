@@ -114,7 +114,7 @@ btnInfo.addEventListener('click', async () => {
             `;
             historiasUnicas.forEach(texto => {
                 htmlConteudo += `
-                    <p style="font-size: 11px; color: #164e5a; text-align: justify; line-height: 1.4; margin-bottom: 10px; border-bottom: 1px solid #a7dfe6; padding-bottom: 5px;">
+                    <p style="font-size: 12px; font-weight: bold; color: #164e5a; text-align: justify; line-height: 1.4; margin-bottom: 10px; border-bottom: 1px solid #a7dfe6; padding-bottom: 5px;">
                         ${texto}
                     </p>
                 `;
