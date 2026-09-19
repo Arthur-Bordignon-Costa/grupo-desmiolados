@@ -22,3 +22,11 @@ main,
 header {
     font-family: 'Press Start 2P', Arial, Helvetica, sans-serif;
 }
+
+
+img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+}

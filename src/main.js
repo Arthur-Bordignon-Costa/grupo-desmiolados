@@ -74,8 +74,9 @@ window.addEventListener('resize', () => {
     }
 });
 
+let animando = true;
 function animar() {
-
+    if (!animando) return
     requestAnimationFrame(animar);
 
     const delta = relogio.getDelta();
@@ -86,18 +87,16 @@ function animar() {
     renderizador.render(cena, camera);
 }
 
-
-function atualizarJogador() {
-
-    updatePlayer(
-        jogador,
-        colisoes,
-        animacaoAndar,
-        animacaoConversar
-    );
+export function pausarAnimacao() {
+    animando = false;
 }
 
-
+export function retomarAnimacao() {
+    if (!animando) {
+        animando = true;
+        animar();
+    }
+}
 async function iniciarJogo() {
 
     try {

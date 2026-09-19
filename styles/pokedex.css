@@ -22,40 +22,8 @@
     flex-direction: column;
     pointer-events: auto;
 }
-.pokedex .bottom-bar {
-    position: absolute;
-    width: 260px;
-    height: 38px;
-    left: auto;
-    right: 10px;
-    bottom: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    margin-left: auto;
-    margin-right: 10px;
-    align-self: flex-end;
-    z-index: 100;
-    box-sizing: border-box;
-}
-.pokedex .bottom-bar div {
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    border: 2px solid #0b7285;
-    border-radius: 6px;
-    background: #76d7e8;
-    color: #064e5b;
-    font-size: 10px;
-    cursor: pointer;
-}
-.pokedex .bottom-bar div:hover {
-    background: #a5eaf5;
-}
+
+
 .fechar {
     border: none;
     background: none;
@@ -77,6 +45,17 @@
 #controls {
     display: none;
 }
+
+.container-botoes{
+    display: flex;
+    background-color: #064e5b;
+    border: 2px solid #168ca2;
+    border-radius: 7px;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
 @media (max-width: 800px) {
     #controls {
         position: fixed;
@@ -153,34 +132,5 @@
         border-width: 4px;
         border-radius: 14px;
         padding: 4px;
-    }
-    .pokedex .bottom-bar {
-        width: 230px;
-        height: 34px;
-        right: 8px;
-        bottom: 6px;
-        gap: 5px;
-        margin-right: 8px;
-    }
-    .pokedex .bottom-bar div {
-        width: 27px;
-        height: 27px;
-        font-size: 9px;
-    }
-}
-
-@media (max-width: 550px) {
-    .pokedex .bottom-bar {
-        width: 210px;
-        height: 32px;
-        right: 6px;
-        bottom: 4px;
-        gap: 5px;
-        margin-right: 6px;
-    }
-    .pokedex .bottom-bar div {
-        width: 26px;
-        height: 26px;
-        font-size: 8px;
     }
 }
