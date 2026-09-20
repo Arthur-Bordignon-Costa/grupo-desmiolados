@@ -1,0 +1,136 @@
+#pokedex {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45vw;
+    height: 55vh;
+    min-width: 700px;
+    min-height: 500px;
+    z-index: 1000;
+    box-sizing: border-box;
+    background: #d93636;
+    border: 6px solid #b91c1c;
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 6px;
+    pointer-events: none;
+}
+#pokedex.ativo {
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+}
+
+
+.fechar {
+    border: none;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+#button-pokedex{
+    position: fixed;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+}
+
+#controls {
+    display: none;
+    touch-action: none;
+}
+
+#controls {
+    display: none;
+}
+
+.container-botoes{
+    display: flex;
+    background-color: #064e5b;
+    border: 2px solid #168ca2;
+    border-radius: 7px;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+@media (max-width: 800px) {
+    #controls {
+        position: fixed;
+        bottom: 20px;
+        left: 18px;
+        width: 150px;
+        height: 150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+        touch-action: manipulation;
+    }
+    #up-control,
+    #left-control,
+    #down-control,
+    #right-control {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+            145deg,
+            #3b4a5a,
+            #202a35
+        );
+        border: 2px solid #111923;
+        border-radius: 10px;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow:
+            0 4px 0 #111923,
+            0 6px 12px rgba(0, 0, 0, 0.35);
+
+        cursor: pointer;
+        transition:
+            transform 0.08s ease,
+            box-shadow 0.08s ease,
+            background 0.15s ease;
+    }
+    #up-control {
+        margin-bottom: 10px;
+    }
+    .container-setas {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    #up-control:active,
+    #left-control:active,
+    #down-control:active,
+    #right-control:active {
+        transform: translateY(3px);
+        box-shadow:
+            0 1px 0 #111923,
+            0 3px 6px rgba(0, 0, 0, 0.3);
+
+        background: #167e9d;
+    }
+    #controls * {
+        -webkit-tap-highlight-color: transparent;
+    }
+    #pokedex {
+        width: calc(100vw - 30px);
+        height: calc(100vh - 70px);
+        min-width: 0;
+        min-height: 0;
+        max-width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        border-width: 4px;
+        border-radius: 14px;
+        padding: 4px;
+    }
+}
