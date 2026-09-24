@@ -173,7 +173,7 @@ function mostrarPokemon(pokemon) {
 async function carregarInfo() {
     abaAtiva = "info";
     setBotaoAtivo(btnInfo);
-    divStats.innerHTML = `<h3>Histórias da Pokédex</h3><p style="font-size:12px; color:#164e5a;">Carregando dados...</p>`;
+    divStats.innerHTML = `<h3>Histórias da Pokédex</h3><p style="font-size:12px; color:#164e5a;">Carregando e Traduzindo dados...</p>`;
     try {
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemonAtualId}`);
         if (!response.ok) throw new Error("Erro ao buscar as informações da espécie");
@@ -182,11 +182,20 @@ async function carregarInfo() {
         if (todasHistorias.length > 0) {
             const textosLimpos = todasHistorias.map(entry => entry.flavor_text.replace(/[\n\f\r]/g, " "));
             const historiasUnicas = [...new Set(textosLimpos)];
+            const hisotiasTraduzidas = await Promise.all(
+                historiasUnicas.map(async (texto) => {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q=${encodeURIComponent(texto)}`;
+                    const respostaTraducao = await fetch(url);
+                    if (!respostaTraducao.ok) throw new Error("Erro ao traduzir no Google");
+                    const dadosTradizidos = await respostaTraducao.json();
+                    return dadosTradizidos[0][0][0];
+                })
+            );
             let htmlConteudo = `
                 <h3 style="margin-bottom: 5px;">Histórias da Pokédex</h3>
                 <div style="overflow-y: auto; height: 130px; padding-right: 5px;">
             `;
-            historiasUnicas.forEach(texto => {
+            hisotiasTraduzidas.forEach(texto => {
                 htmlConteudo += `
                     <p style="font-size: 12px; font-weight: bold; color: #164e5a; text-align: justify; line-height: 1.4; margin-bottom: 8px; border-bottom: 1px solid #a7dfe6; padding-bottom: 5px;">
                         ${texto}
@@ -200,7 +209,7 @@ async function carregarInfo() {
         }
     } catch (error) {
         console.error("Erro ao obter as histórias:", error);
-        divStats.innerHTML = `<h3>Histórias da Pokédex</h3><p style="font-size:12px; color:#c0392b;">Erro ao carregar os dados.</p>`;
+        divStats.innerHTML = `<h3>Histórias da Pokédex</h3><p style="font-size:12px; color:#c0392b;">Erro ao carregar ou traduzir os dados.</p>`;
     }
 }
 
@@ -215,7 +224,7 @@ async function carregarAtaques() {
         const ataques = data.moves.map(m => m.move.name.replace("-", " "));
         let htmlConteudo = `
             <h3 style="margin-bottom: 5px;">Ataques (${ataques.length})</h3>
-            <div style="overflow-y: auto; height: 130px; padding-right: 5px; display: flex; flex-wrap: wrap; gap: 5px;">
+            <div style="overflow-y: auto; height: 130px; padding-right: 5px; display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline;">
         `;
         ataques.forEach(ataque => {
             htmlConteudo += `
