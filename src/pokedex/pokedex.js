@@ -30,7 +30,7 @@ function alternarPokedex() {
 export async function carregarListaPokemon() {
 
     const resposta = await fetch(
-        "https://pokeapi.co/api/v2/pokemon?limit=53"
+        "https://pokeapi.co/api/v2/pokemon?limit=1028"
     );
 
     const dados = await resposta.json();
@@ -86,6 +86,7 @@ const btnInfo = document.querySelector(".bottom-info");
 const btnAtq = document.querySelector(".bottom-atq");
 const btnStats = document.querySelector(".bottom-stats");
 const btnEvol = document.querySelector(".bottom-evol");
+const btnVar = document.querySelector(".bottom-var");
 const botoesAba = document.querySelectorAll(".bottom-bar .bottom-button");
 
 let pokemonAtual = null;
@@ -142,13 +143,15 @@ function renderizarStats(pokemon) {
 
 function mostrarPokemon(pokemon) {
     pokemonAtual = pokemon;
-    pokemonAtualId = pokemon.id;
 
     pokemonName.textContent = pokemon.name.toUpperCase();
     pokemonNumber.textContent = String(pokemon.id).padStart(4, "0");
 
-    pokemonImg.src =
-        `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${pokemon.id}.gif`;
+    let imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${pokemon.id}.gif`;
+    pokemonImg.src = imgUrl;
+    pokemonImg.onerror = () => {
+        pokemonImg.src = pokemon.sprites.front_default || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
+    };
 
     // Carregar badges dos tipos
     if (typesContainer && pokemon.types) {
@@ -167,6 +170,8 @@ function mostrarPokemon(pokemon) {
         carregarAtaques();
     } else if (abaAtiva === "evol") {
         carregarEvolucao();
+    } else if (abaAtiva === "var") {
+        carregarVariantes();
     }
 }
 
@@ -175,7 +180,7 @@ async function carregarInfo() {
     setBotaoAtivo(btnInfo);
     divStats.innerHTML = `<h3>Histórias da Pokédex</h3><p style="font-size:12px; color:#164e5a;">Carregando e Traduzindo dados...</p>`;
     try {
-        const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemonAtualId}`);
+        const response = await fetch(pokemonAtual.species.url);
         if (!response.ok) throw new Error("Erro ao buscar as informações da espécie");
         const data = await response.json();
         const todasHistorias = data.flavor_text_entries.filter(entry => entry.language.name === "en");
@@ -256,11 +261,9 @@ async function carregarEvolucao() {
     setBotaoAtivo(btnEvol);
     divStats.innerHTML = `<h3>Dados & Evolução</h3><p style="font-size:12px; color:#164e5a;">Carregando evolução...</p>`;
     try {
-        const resPokemon = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonAtualId}`);
-        const dataPokemon = await resPokemon.json();
-        const alturaMetros = (dataPokemon.height / 10).toFixed(2);
-        const pesoKg = (dataPokemon.weight / 10).toFixed(1);
-        const resSpecies = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemonAtualId}`);
+        const alturaMetros = (pokemonAtual.height / 10).toFixed(2);
+        const pesoKg = (pokemonAtual.weight / 10).toFixed(1);
+        const resSpecies = await fetch(pokemonAtual.species.url);
         const dataSpecies = await resSpecies.json();
         const resEvol = await fetch(dataSpecies.evolution_chain.url);
         const dataEvol = await resEvol.json();
@@ -300,9 +303,50 @@ async function carregarEvolucao() {
     }
 }
 
+async function carregarVariantes() {
+    abaAtiva = "var";
+    setBotaoAtivo(btnVar);
+    divStats.innerHTML = `<h3>Variantes(Formas)</h3><p style="font-size:12px; color:#164e5a;">Carregando variantes...</p>`;
+    try {
+        const resSpecies = await fetch(pokemonAtual.species.url);
+        const dataSpecies = await resSpecies.json();
+        const variantes = dataSpecies.varieties;
+        if (variantes.length <= 1) {
+            divStats.innerHTML = `<h3>Variantes(Formas)</h3><p style="font-size:12px; color:#164e5a;">Este Pokémon não possui outras formas ou variantes.</p>`;
+            return;
+        }
+        let htmlConteudo = `
+            <h3 style="margin-bottom: 5px;">Formas / Variantes</h3>
+            <div id="variantes-container" style="overflow-y: auto; height: 130px; padding-right: 5px; display: flex; flex-direction: column; gap: 5px;">
+            </div>
+        `;
+        divStats.innerHTML = htmlConteudo;
+        const container = document.getElementById('variantes-container');
+
+        for (const v of variantes) {
+            const btn = document.createElement('button');
+            const nomeFormatado = v.pokemon.name.replace(/-/g, ' ').toUpperCase();
+            btn.textContent = nomeFormatado;
+            btn.style.cssText = "background: #a7dfe6; color: #164e5a; padding: 6px; border-radius: 4px; font-size: 11px; cursor: pointer; border: 1px solid #168ca2; font-weight: 700; transition: 0.2s;";
+            btn.addEventListener('click', async () => {
+                btn.textContent = "Carregando...";
+                const res = await fetch(v.pokemon.url);
+                const variantData = await res.json();
+                mostrarPokemon(variantData);
+                carregarStats(); 
+            });
+            container.appendChild(btn);
+        }
+    } catch (error) {
+         console.error("Erro ao obter variantes:", error);
+         divStats.innerHTML = `<h3>Variantes</h3><p style="font-size:12px; color:#c0392b;">Erro ao carregar as formas.</p>`;
+    }
+}
+
 if (btnInfo) btnInfo.addEventListener("click", carregarInfo);
 if (btnAtq) btnAtq.addEventListener("click", carregarAtaques);
 if (btnStats) btnStats.addEventListener("click", carregarStats);
 if (btnEvol) btnEvol.addEventListener("click", carregarEvolucao);
+if (btnVar) btnVar.addEventListener("click", carregarVariantes);
 
 setBotaoAtivo(btnStats);
