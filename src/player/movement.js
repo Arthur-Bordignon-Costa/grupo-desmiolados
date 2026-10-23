@@ -1,5 +1,5 @@
 import { verificarColisao } from './collision.js';
-
+import {maxXMap, minXMap, maxZMap, minZMap} from '../main.js';
 const keys = {};
 
 function precionar(letra){
@@ -97,26 +97,17 @@ export function updatePlayer(player, colisoes, walkAction, talkAction) {
         }
     }
     if (verificarColisao(player, colisoes)) {
-
         player.position.x = xAnterior;
         player.position.z = zAnterior;
     }
 
-
-    // limites do quarto
-    const minX = -4.8;
-    const maxX = 5;
-
-    const minZ = -2.8;
-    const maxZ = 3;
-
     player.position.x = Math.max(
-        minX,
-        Math.min(maxX, player.position.x)
+        minXMap,
+        Math.min(maxXMap, player.position.x)
     );
 
     player.position.z = Math.max(
-        minZ,
-        Math.min(maxZ, player.position.z)
+        minZMap,
+        Math.min(maxZMap, player.position.z)
     );
 }
