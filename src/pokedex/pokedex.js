@@ -144,8 +144,11 @@ function renderizarStats(pokemon) {
 function mostrarPokemon(pokemon) {
     pokemonAtual = pokemon;
 
+    const urlParts = pokemon.species.url.split('/');
+    const speciesId = urlParts[urlParts.length - 2];
+
     pokemonName.textContent = pokemon.name.toUpperCase();
-    pokemonNumber.textContent = String(pokemon.id).padStart(4, "0");
+    pokemonNumber.textContent = String(speciesId).padStart(4, "0");
 
     let imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${pokemon.id}.gif`;
     pokemonImg.src = imgUrl;
@@ -153,7 +156,6 @@ function mostrarPokemon(pokemon) {
         pokemonImg.src = pokemon.sprites.front_default || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
     };
 
-    // Carregar badges dos tipos
     if (typesContainer && pokemon.types) {
         typesContainer.innerHTML = pokemon.types.map(t => `
             <span class="type-badge ${t.type.name}">
@@ -268,15 +270,25 @@ async function carregarEvolucao() {
         const resEvol = await fetch(dataSpecies.evolution_chain.url);
         const dataEvol = await resEvol.json();
 
-        let cadeiaEvolucao = [];
-        let chainData = dataEvol.chain;
-        while (chainData && chainData.species) {
-            cadeiaEvolucao.push(chainData.species.name);
-            chainData = chainData.evolves_to[0];
+        function obterCaminhosEvolucao(chain, caminhoAtual = []) {
+            const novoCaminho = [...caminhoAtual, chain.species.name];
+            if (!chain.evolves_to || chain.evolves_to.length === 0) {
+                return [novoCaminho];
+            }
+            let todosCaminhos = [];
+            chain.evolves_to.forEach(evolucao => {
+                todosCaminhos = todosCaminhos.concat(obterCaminhosEvolucao(evolucao, novoCaminho));
+            });
+            return todosCaminhos;
         }
-        const textoEvolucao = cadeiaEvolucao.map(nome => 
-            `<span style="text-transform: capitalize; font-weight: bold; color: #064e5b;">${nome}</span>`
-        ).join(' ➔ ');
+        const caminhos = obterCaminhosEvolucao(dataEvol.chain);
+        const textoEvolucao = caminhos.map(caminho => {
+            const nomesFormatados = caminho.map(nome => 
+                `<span style="text-transform: capitalize; font-weight: bold; color: #064e5b;">${nome}</span>`
+            ).join(' ➔ ');
+            
+            return `<div style="margin-bottom: 8px; border-bottom: 1px dashed #168ca2; padding-bottom: 4px;">${nomesFormatados}</div>`;
+        }).join('');
 
         divStats.innerHTML = `
             <h3 style="margin-bottom: 8px;">Dados & Evolução</h3>
@@ -290,8 +302,8 @@ async function carregarEvolucao() {
                     </div>
                 </div>
                 <div>
-                    <strong style="display: block; margin-bottom: 5px;">Cadeia Evolutiva:</strong>
-                    <div style="background: #a7dfe6; padding: 8px; border-radius: 6px; text-align: center; border: 1px solid #168ca2;">
+                    <strong style="display: block; margin-bottom: 5px;">Família Evolutiva:</strong>
+                    <div style="background: #a7dfe6; padding: 8px; border-radius: 6px; text-align: center; border: 1px solid #168ca2; line-height: 1.6;">
                         ${textoEvolucao}
                     </div>
                 </div>
@@ -332,8 +344,9 @@ async function carregarVariantes() {
                 btn.textContent = "Carregando...";
                 const res = await fetch(v.pokemon.url);
                 const variantData = await res.json();
-                mostrarPokemon(variantData);
-                carregarStats(); 
+                abaAtiva = "stats";
+                setBotaoAtivo(btnStats);
+                mostrarPokemon(variantData); 
             });
             container.appendChild(btn);
         }
