@@ -6,11 +6,11 @@ const buttonFecharPokedex = document.getElementById('buttonFecharPokedex');
 let pokedexAtiva = false;
 
 window.addEventListener('keydown', evento => {
-    if(evento.key.toLowerCase() === 'p' && !pokedexAtiva) {
+    if (evento.key.toLowerCase() === 'p' && !pokedexAtiva) {
         alternarPokedex();
     }
 
-    if(evento.key === 'Escape' && pokedexAtiva) {
+    if (evento.key === 'Escape' && pokedexAtiva) {
         alternarPokedex();
     }
 });
@@ -22,6 +22,7 @@ buttonPokedex.addEventListener('click', () => {
 buttonFecharPokedex.addEventListener('click', () => {
     alternarPokedex();
 });
+
 function alternarPokedex() {
     pokedexAtiva = !pokedexAtiva;
     telaPokedex.classList.toggle('ativo', pokedexAtiva);
@@ -31,22 +32,130 @@ let offset = 0;
 const limit = 151;
 let carregando = false;
 const maxPokemon = 1025;
+const campoPesquisa = document.getElementById("search");
+let pesquisaAtiva = false;
+let temporizadorPesquisa;
+let listaNomesPromise = null;
+const cachePokemon = new Map();
+
+const tiposPokemon = {
+    normal: "normal",
+    fogo: "fire",
+    fire: "fire",
+    água: "water",
+    agua: "water",
+    water: "water",
+    elétrico: "electric",
+    eletrico: "electric",
+    electric: "electric",
+    planta: "grass",
+    grama: "grass",
+    grass: "grass",
+    gelo: "ice",
+    ice: "ice",
+    lutador: "fighting",
+    fighting: "fighting",
+    veneno: "poison",
+    poison: "poison",
+    terra: "ground",
+    ground: "ground",
+    voador: "flying",
+    flying: "flying",
+    psíquico: "psychic",
+    psiquico: "psychic",
+    psychic: "psychic",
+    inseto: "bug",
+    bug: "bug",
+    pedra: "rock",
+    rock: "rock",
+    fantasma: "ghost",
+    ghost: "ghost",
+    dragão: "dragon",
+    dragao: "dragon",
+    dragon: "dragon",
+    sombrio: "dark",
+    dark: "dark",
+    aço: "steel",
+    aco: "steel",
+    steel: "steel",
+    fada: "fairy",
+    fairy: "fairy"
+};
+
+function normalizarTexto(texto) {
+    return texto.normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
+async function obterListaNomes() {
+    if (!listaNomesPromise) {
+        listaNomesPromise = fetch(
+            `https://pokeapi.co/api/v2/pokemon?limit=${maxPokemon}`
+        )
+            .then(resposta => {
+                if (!resposta.ok) {
+                    throw new Error("Não foi possível carregar a lista de Pokémon.");
+                }
+
+                return resposta.json();
+            })
+            .then(dados => dados.results);
+    }
+
+    return listaNomesPromise;
+}
+
+async function obterPokemon(urlOuNome) {
+    const chave = String(urlOuNome).toLowerCase();
+
+    if (cachePokemon.has(chave)) {
+        return cachePokemon.get(chave);
+    }
+
+    const resposta = await fetch(
+        urlOuNome.startsWith?.("http")
+            ? urlOuNome
+            : `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(chave)}`
+    );
+
+    if (!resposta.ok) {
+        throw new Error("Não foi possível encontrar esse Pokémon.");
+    }
+
+    const pokemon = await resposta.json();
+
+    cachePokemon.set(pokemon.name, pokemon);
+    cachePokemon.set(String(pokemon.id), pokemon);
+
+    return pokemon;
+}
 
 export async function carregarListaPokemon() {
-    if (carregando|| offset >= maxPokemon) return;
+    if (carregando || offset >= maxPokemon) return;
+
     carregando = true;
+
     try {
         const limiteAtual = Math.min(limit, maxPokemon - offset);
+
         const resposta = await fetch(
             `https://pokeapi.co/api/v2/pokemon?limit=${limiteAtual}&offset=${offset}`
         );
+
         const dados = await resposta.json();
 
         for (const pokemon of dados.results) {
             const respostaDetalhes = await fetch(pokemon.url);
             const pokemonData = await respostaDetalhes.json();
+
+            cachePokemon.set(pokemonData.name, pokemonData);
+            cachePokemon.set(String(pokemonData.id), pokemonData);
+
             criarCardPokemon(pokemonData);
         }
+
         offset += limit;
     } catch (error) {
         console.error("Erro ao carregar a lista de Pokémon:", error);
@@ -56,14 +165,16 @@ export async function carregarListaPokemon() {
 }
 
 pokemonList.addEventListener('scroll', () => {
+    if (pesquisaAtiva) return;
+
     const { scrollTop, scrollHeight, clientHeight } = pokemonList;
+
     if (scrollTop + clientHeight >= scrollHeight - 10) {
         carregarListaPokemon();
     }
 });
 
 function criarCardPokemon(pokemon) {
-
     const card = document.createElement("div");
     card.classList.add("pokemon-card");
 
@@ -79,8 +190,11 @@ function criarCardPokemon(pokemon) {
     `;
 
     card.addEventListener("click", () => {
-        document.querySelectorAll(".pokemon-card").forEach(c => c.classList.remove("ativo"));
+        document.querySelectorAll(".pokemon-card")
+            .forEach(c => c.classList.remove("ativo"));
+
         card.classList.add("ativo");
+        pokemonAtualId = pokemon.id;
         mostrarPokemon(pokemon);
     });
 
@@ -90,6 +204,104 @@ function criarCardPokemon(pokemon) {
     }
 
     pokemonList.appendChild(card);
+}
+
+async function pesquisarPokemon() {
+    const termoOriginal = campoPesquisa.value.trim();
+    const termo = normalizarTexto(termoOriginal);
+
+    clearTimeout(temporizadorPesquisa);
+
+    temporizadorPesquisa = setTimeout(async () => {
+        if (!termo) {
+            pesquisaAtiva = false;
+            pokemonList.innerHTML = "";
+            offset = 0;
+
+            await carregarListaPokemon();
+            return;
+        }
+
+        pesquisaAtiva = true;
+        pokemonList.innerHTML = "";
+        pokemonList.scrollTop = 0;
+
+        try {
+            const tipoApi = tiposPokemon[termo];
+            let resultados = [];
+
+            if (tipoApi) {
+                const respostaTipo = await fetch(
+                    `https://pokeapi.co/api/v2/type/${tipoApi}`
+                );
+
+                if (!respostaTipo.ok) {
+                    throw new Error("Não foi possível pesquisar esse tipo.");
+                }
+
+                const dadosTipo = await respostaTipo.json();
+                const entradas = dadosTipo.pokemon.map(item => item.pokemon);
+
+                const lista = await Promise.all(
+                    entradas.map(async item => {
+                        try {
+                            return await obterPokemon(item.url);
+                        } catch {
+                            return null;
+                        }
+                    })
+                );
+
+                resultados = lista
+                    .filter(Boolean)
+                    .sort((a, b) => a.id - b.id);
+            } else {
+                const nomes = await obterListaNomes();
+
+                const correspondencias = nomes.filter(item => {
+                    const nome = normalizarTexto(item.name);
+                    const id = item.url.split("/").filter(Boolean).pop();
+
+                    return nome.includes(termo) || id === termo;
+                }).slice(0, 60);
+
+                resultados = (
+                    await Promise.all(
+                        correspondencias.map(async item => {
+                            try {
+                                return await obterPokemon(item.url);
+                            } catch {
+                                return null;
+                            }
+                        })
+                    )
+                ).filter(Boolean);
+            }
+
+            if (!resultados.length) {
+                pokemonList.innerHTML =
+                    '<p class="mensagem-pesquisa">Nenhum Pokémon encontrado.</p>';
+                return;
+            }
+
+            resultados.forEach(criarCardPokemon);
+
+            const primeiroCard = pokemonList.querySelector(".pokemon-card");
+
+            if (primeiroCard) {
+                primeiroCard.classList.add("ativo");
+            }
+        } catch (erro) {
+            console.error("Erro na pesquisa de Pokémon:", erro);
+
+            pokemonList.innerHTML =
+                '<p class="mensagem-pesquisa">Não foi possível pesquisar. Tente novamente.</p>';
+        }
+    }, 300);
+}
+
+if (campoPesquisa) {
+    campoPesquisa.addEventListener("input", pesquisarPokemon);
 }
 
 const pokemonName = document.getElementById("pokemonName");
@@ -113,6 +325,7 @@ let abaAtiva = "stats";
 
 function setBotaoAtivo(botaoAtivo) {
     botoesAba.forEach(btn => btn.classList.remove("ativo"));
+
     if (botaoAtivo) {
         botaoAtivo.classList.add("ativo");
     }
@@ -120,6 +333,7 @@ function setBotaoAtivo(botaoAtivo) {
 
 function renderizarStats(pokemon) {
     if (!pokemon) return;
+
     divStats.innerHTML = statusOriginaisHTML;
 
     const hpEl = document.getElementById("hp");
@@ -137,6 +351,7 @@ function renderizarStats(pokemon) {
     const speedBarEl = document.getElementById("speedBar");
 
     const stats = pokemon.stats;
+
     const hp = stats.find(s => s.stat.name === "hp")?.base_stat ?? 0;
     const attack = stats.find(s => s.stat.name === "attack")?.base_stat ?? 0;
     const defense = stats.find(s => s.stat.name === "defense")?.base_stat ?? 0;
@@ -168,10 +383,15 @@ function mostrarPokemon(pokemon) {
     pokemonName.textContent = pokemon.name.toUpperCase();
     pokemonNumber.textContent = String(speciesId).padStart(4, "0");
 
-    let imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${pokemon.id}.gif`;
+    const imgUrl =
+        `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${pokemon.id}.gif`;
+
     pokemonImg.src = imgUrl;
+
     pokemonImg.onerror = () => {
-        pokemonImg.src = pokemon.sprites.front_default || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
+        pokemonImg.src =
+            pokemon.sprites.front_default ||
+            `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
     };
 
     if (typesContainer && pokemon.types) {
@@ -198,28 +418,56 @@ function mostrarPokemon(pokemon) {
 async function carregarInfo() {
     abaAtiva = "info";
     setBotaoAtivo(btnInfo);
-    divStats.innerHTML = `<h3>Histórias da Pokédex</h3><p style="font-size:12px; color:#164e5a;">Carregando e Traduzindo dados...</p>`;
+
+    divStats.innerHTML = `
+        <h3>Histórias da Pokédex</h3>
+        <p style="font-size:12px; color:#164e5a;">
+            Carregando e Traduzindo dados...
+        </p>
+    `;
+
     try {
         const response = await fetch(pokemonAtual.species.url);
-        if (!response.ok) throw new Error("Erro ao buscar as informações da espécie");
+
+        if (!response.ok) {
+            throw new Error("Erro ao buscar as informações da espécie");
+        }
+
         const data = await response.json();
-        const todasHistorias = data.flavor_text_entries.filter(entry => entry.language.name === "en");
+
+        const todasHistorias = data.flavor_text_entries.filter(
+            entry => entry.language.name === "en"
+        );
+
         if (todasHistorias.length > 0) {
-            const textosLimpos = todasHistorias.map(entry => entry.flavor_text.replace(/[\n\f\r]/g, " "));
+            const textosLimpos = todasHistorias.map(
+                entry => entry.flavor_text.replace(/[\n\f\r]/g, " ")
+            );
+
             const historiasUnicas = [...new Set(textosLimpos)];
+
             const hisotiasTraduzidas = await Promise.all(
-                historiasUnicas.map(async (texto) => {
-                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q=${encodeURIComponent(texto)}`;
+                historiasUnicas.map(async texto => {
+                    const url =
+                        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q=${encodeURIComponent(texto)}`;
+
                     const respostaTraducao = await fetch(url);
-                    if (!respostaTraducao.ok) throw new Error("Erro ao traduzir no Google");
+
+                    if (!respostaTraducao.ok) {
+                        throw new Error("Erro ao traduzir no Google");
+                    }
+
                     const dadosTradizidos = await respostaTraducao.json();
+
                     return dadosTradizidos[0][0][0];
                 })
             );
+
             let htmlConteudo = `
                 <h3 style="margin-bottom: 5px;">Histórias da Pokédex</h3>
                 <div style="overflow-y: auto; height: 130px; padding-right: 5px;">
             `;
+
             hisotiasTraduzidas.forEach(texto => {
                 htmlConteudo += `
                     <p style="font-size: 12px; font-weight: bold; color: #164e5a; text-align: justify; line-height: 1.4; margin-bottom: 8px; border-bottom: 1px solid #a7dfe6; padding-bottom: 5px;">
@@ -227,30 +475,57 @@ async function carregarInfo() {
                     </p>
                 `;
             });
+
             htmlConteudo += `</div>`;
             divStats.innerHTML = htmlConteudo;
         } else {
-            divStats.innerHTML = `<h3>Histórias da Pokédex</h3><p style="font-size:12px; color:#164e5a;">Nenhuma história encontrada.</p>`;
+            divStats.innerHTML = `
+                <h3>Histórias da Pokédex</h3>
+                <p style="font-size:12px; color:#164e5a;">
+                    Nenhuma história encontrada.
+                </p>
+            `;
         }
     } catch (error) {
         console.error("Erro ao obter as histórias:", error);
-        divStats.innerHTML = `<h3>Histórias da Pokédex</h3><p style="font-size:12px; color:#c0392b;">Erro ao carregar ou traduzir os dados.</p>`;
+
+        divStats.innerHTML = `
+            <h3>Histórias da Pokédex</h3>
+            <p style="font-size:12px; color:#c0392b;">
+                Erro ao carregar ou traduzir os dados.
+            </p>
+        `;
     }
 }
 
 async function carregarAtaques() {
     abaAtiva = "atq";
     setBotaoAtivo(btnAtq);
-    divStats.innerHTML = `<h3>Ataques (Moves)</h3><p style="font-size:12px; color:#164e5a;">Carregando golpes...</p>`;
+
+    divStats.innerHTML = `
+        <h3>Ataques (Moves)</h3>
+        <p style="font-size:12px; color:#164e5a;">
+            Carregando golpes...
+        </p>
+    `;
+
     try {
-        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonAtualId}`);
-        if (!response.ok) throw new Error("Erro ao buscar ataques");
+        const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${pokemonAtualId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Erro ao buscar ataques");
+        }
+
         const data = await response.json();
         const ataques = data.moves.map(m => m.move.name.replace("-", " "));
+
         let htmlConteudo = `
             <h3 style="margin-bottom: 5px;">Ataques (${ataques.length})</h3>
             <div style="overflow-y: auto; height: 130px; padding-right: 5px; display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline;">
         `;
+
         ataques.forEach(ataque => {
             htmlConteudo += `
                 <span style="background: #a7dfe6; color: #164e5a; padding: 2px 7px; border-radius: 4px; font-size: 11px; text-transform: capitalize; border: 1px solid #168ca2; font-weight: 600;">
@@ -258,17 +533,25 @@ async function carregarAtaques() {
                 </span>
             `;
         });
+
         htmlConteudo += `</div>`;
         divStats.innerHTML = htmlConteudo;
     } catch (error) {
         console.error("Erro ao obter ataques:", error);
-        divStats.innerHTML = `<h3>Ataques</h3><p style="font-size:12px; color:#c0392b;">Erro ao carregar os ataques.</p>`;
+
+        divStats.innerHTML = `
+            <h3>Ataques</h3>
+            <p style="font-size:12px; color:#c0392b;">
+                Erro ao carregar os ataques.
+            </p>
+        `;
     }
 }
 
 function carregarStats() {
     abaAtiva = "stats";
     setBotaoAtivo(btnStats);
+
     if (pokemonAtual) {
         renderizarStats(pokemonAtual);
     } else {
@@ -279,48 +562,75 @@ function carregarStats() {
 async function carregarEvolucao() {
     abaAtiva = "evol";
     setBotaoAtivo(btnEvol);
-    divStats.innerHTML = `<h3>Dados & Evolução</h3><p style="font-size:12px; color:#164e5a;">Carregando evolução...</p>`;
+
+    divStats.innerHTML = `
+        <h3>Dados & Evolução</h3>
+        <p style="font-size:12px; color:#164e5a;">
+            Carregando evolução...
+        </p>
+    `;
+
     try {
         const alturaMetros = (pokemonAtual.height / 10).toFixed(2);
         const pesoKg = (pokemonAtual.weight / 10).toFixed(1);
+
         const resSpecies = await fetch(pokemonAtual.species.url);
         const dataSpecies = await resSpecies.json();
+
         const resEvol = await fetch(dataSpecies.evolution_chain.url);
         const dataEvol = await resEvol.json();
 
         function obterCaminhosEvolucao(chain, caminhoAtual = []) {
             const novoCaminho = [...caminhoAtual, chain.species.name];
+
             if (!chain.evolves_to || chain.evolves_to.length === 0) {
                 return [novoCaminho];
             }
+
             let todosCaminhos = [];
+
             chain.evolves_to.forEach(evolucao => {
-                todosCaminhos = todosCaminhos.concat(obterCaminhosEvolucao(evolucao, novoCaminho));
+                todosCaminhos = todosCaminhos.concat(
+                    obterCaminhosEvolucao(evolucao, novoCaminho)
+                );
             });
+
             return todosCaminhos;
         }
+
         const caminhos = obterCaminhosEvolucao(dataEvol.chain);
+
         const textoEvolucao = caminhos.map(caminho => {
-            const nomesFormatados = caminho.map(nome => 
+            const nomesFormatados = caminho.map(nome =>
                 `<span style="text-transform: capitalize; font-weight: bold; color: #064e5b;">${nome}</span>`
             ).join(' ➔ ');
-            
-            return `<div style="margin-bottom: 8px; border-bottom: 1px dashed #168ca2; padding-bottom: 4px;">${nomesFormatados}</div>`;
+
+            return `
+                <div style="margin-bottom: 8px; border-bottom: 1px dashed #168ca2; padding-bottom: 4px;">
+                    ${nomesFormatados}
+                </div>
+            `;
         }).join('');
 
         divStats.innerHTML = `
             <h3 style="margin-bottom: 8px;">Dados & Evolução</h3>
+
             <div style="overflow-y: auto; height: 130px; padding-right: 5px; color: #164e5a; font-size: 12px;">
                 <div style="display: flex; gap: 15px; margin-bottom: 12px; border-bottom: 2px solid #a7dfe6; padding-bottom: 8px;">
                     <div>
                         <strong>Altura:</strong> ${alturaMetros} m
                     </div>
+
                     <div>
                         <strong>Peso:</strong> ${pesoKg} kg
                     </div>
                 </div>
+
                 <div>
-                    <strong style="display: block; margin-bottom: 5px;">Família Evolutiva:</strong>
+                    <strong style="display: block; margin-bottom: 5px;">
+                        Família Evolutiva:
+                    </strong>
+
                     <div style="background: #a7dfe6; padding: 8px; border-radius: 6px; text-align: center; border: 1px solid #168ca2; line-height: 1.6;">
                         ${textoEvolucao}
                     </div>
@@ -329,48 +639,85 @@ async function carregarEvolucao() {
         `;
     } catch (error) {
         console.error("Erro ao obter evoluções e medidas:", error);
-        divStats.innerHTML = `<h3>Dados & Evolução</h3><p style="font-size:12px; color:#c0392b;">Erro ao carregar os dados.</p>`;
+
+        divStats.innerHTML = `
+            <h3>Dados & Evolução</h3>
+            <p style="font-size:12px; color:#c0392b;">
+                Erro ao carregar os dados.
+            </p>
+        `;
     }
 }
 
 async function carregarVariantes() {
     abaAtiva = "var";
     setBotaoAtivo(btnVar);
-    divStats.innerHTML = `<h3>Variantes(Formas)</h3><p style="font-size:12px; color:#164e5a;">Carregando variantes...</p>`;
+
+    divStats.innerHTML = `
+        <h3>Variantes(Formas)</h3>
+        <p style="font-size:12px; color:#164e5a;">
+            Carregando variantes...
+        </p>
+    `;
+
     try {
         const resSpecies = await fetch(pokemonAtual.species.url);
         const dataSpecies = await resSpecies.json();
         const variantes = dataSpecies.varieties;
+
         if (variantes.length <= 1) {
-            divStats.innerHTML = `<h3>Variantes(Formas)</h3><p style="font-size:12px; color:#164e5a;">Este Pokémon não possui outras formas ou variantes.</p>`;
+            divStats.innerHTML = `
+                <h3>Variantes(Formas)</h3>
+                <p style="font-size:12px; color:#164e5a;">
+                    Este Pokémon não possui outras formas ou variantes.
+                </p>
+            `;
             return;
         }
-        let htmlConteudo = `
+
+        const htmlConteudo = `
             <h3 style="margin-bottom: 5px;">Formas / Variantes</h3>
             <div id="variantes-container" style="overflow-y: auto; height: 130px; padding-right: 5px; display: flex; flex-direction: column; gap: 5px;">
             </div>
         `;
+
         divStats.innerHTML = htmlConteudo;
+
         const container = document.getElementById('variantes-container');
 
         for (const v of variantes) {
             const btn = document.createElement('button');
-            const nomeFormatado = v.pokemon.name.replace(/-/g, ' ').toUpperCase();
+            const nomeFormatado = v.pokemon.name
+                .replace(/-/g, ' ')
+                .toUpperCase();
+
             btn.textContent = nomeFormatado;
-            btn.style.cssText = "background: #a7dfe6; color: #164e5a; padding: 6px; border-radius: 4px; font-size: 11px; cursor: pointer; border: 1px solid #168ca2; font-weight: 700; transition: 0.2s;";
+
+            btn.style.cssText =
+                "background: #a7dfe6; color: #164e5a; padding: 6px; border-radius: 4px; font-size: 11px; cursor: pointer; border: 1px solid #168ca2; font-weight: 700; transition: 0.2s;";
+
             btn.addEventListener('click', async () => {
                 btn.textContent = "Carregando...";
+
                 const res = await fetch(v.pokemon.url);
                 const variantData = await res.json();
+
                 abaAtiva = "stats";
                 setBotaoAtivo(btnStats);
-                mostrarPokemon(variantData); 
+                mostrarPokemon(variantData);
             });
+
             container.appendChild(btn);
         }
     } catch (error) {
-         console.error("Erro ao obter variantes:", error);
-         divStats.innerHTML = `<h3>Variantes</h3><p style="font-size:12px; color:#c0392b;">Erro ao carregar as formas.</p>`;
+        console.error("Erro ao obter variantes:", error);
+
+        divStats.innerHTML = `
+            <h3>Variantes</h3>
+            <p style="font-size:12px; color:#c0392b;">
+                Erro ao carregar as formas.
+            </p>
+        `;
     }
 }
 
