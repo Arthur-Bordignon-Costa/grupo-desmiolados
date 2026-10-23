@@ -27,22 +27,40 @@ function alternarPokedex() {
     telaPokedex.classList.toggle('ativo', pokedexAtiva);
 }
 
+let offset = 0;
+const limit = 151;
+let carregando = false;
+const maxPokemon = 1025;
+
 export async function carregarListaPokemon() {
+    if (carregando|| offset >= maxPokemon) return;
+    carregando = true;
+    try {
+        const limiteAtual = Math.min(limit, maxPokemon - offset);
+        const resposta = await fetch(
+            `https://pokeapi.co/api/v2/pokemon?limit=${limiteAtual}&offset=${offset}`
+        );
+        const dados = await resposta.json();
 
-    const resposta = await fetch(
-        "https://pokeapi.co/api/v2/pokemon?limit=1028"
-    );
-
-    const dados = await resposta.json();
-
-    for (const pokemon of dados.results) {
-
-        const respostaDetalhes = await fetch(pokemon.url);
-        const pokemonData = await respostaDetalhes.json();
-
-        criarCardPokemon(pokemonData);
+        for (const pokemon of dados.results) {
+            const respostaDetalhes = await fetch(pokemon.url);
+            const pokemonData = await respostaDetalhes.json();
+            criarCardPokemon(pokemonData);
+        }
+        offset += limit;
+    } catch (error) {
+        console.error("Erro ao carregar a lista de Pokémon:", error);
+    } finally {
+        carregando = false;
     }
 }
+
+pokemonList.addEventListener('scroll', () => {
+    const { scrollTop, scrollHeight, clientHeight } = pokemonList;
+    if (scrollTop + clientHeight >= scrollHeight - 10) {
+        carregarListaPokemon();
+    }
+});
 
 function criarCardPokemon(pokemon) {
 
