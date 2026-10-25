@@ -31,10 +31,8 @@
     cursor: pointer;
 }
 #button-pokedex{
-    position: fixed;
-    top: 0;
-    right: 0;
     cursor: pointer;
+    img{width: 80px;}   
 }
 
 #controls {

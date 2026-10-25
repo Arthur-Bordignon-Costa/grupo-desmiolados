@@ -6,9 +6,11 @@ import { createRenderizador } from './three/renderer.js';
 import { createLights } from './three/lights.js';
 import { loadModel } from './three/loader.js';
 import { updatePlayer } from './player/movement.js';
-import { criarColisoes } from './player/collision.js';
+import { criarColisoes, meiaLargura } from './player/collision.js';
 import { carregarListaPokemon } from './pokedex/pokedex.js';
 import { configurarAnimacoes, animacaoAndar, animacaoConversar, misturadorAnimacoes } from './player/animacoes.js';
+import { verificarProximidadeDeObjs } from './player/proximo.js';
+import { criarListaMusicas } from './pokedex/music.js';
 
 const cena = createCena();
 const camera = createCamera();
@@ -21,9 +23,13 @@ let jogador;
 let mapa;
 let colisoes = [];
 
+export let minXMap;
+export let maxXMap;
+export let minZMap;
+export let maxZMap;
+
 function ajustarEscalaResponsiva() {
     const larguraTela = window.innerWidth;
-
     if (larguraTela < 800) {
         jogador.scale.setScalar(0.3);
         mapa.scale.set(0.4, 0.5, 0.5);
@@ -33,11 +39,19 @@ function ajustarEscalaResponsiva() {
         jogador.scale.setScalar(0.4);
         mapa.scale.setScalar(0.5);
         jogador.position.set(1, 0, 1);
+   
     } else {
         jogador.scale.setScalar(0.5);
         mapa.scale.setScalar(1);
         jogador.position.set(1.7, 0, 2.7);
     }
+    const caixaMapa = new THREE.Box3().setFromObject(mapa);
+    const margemParede = 1.7 * jogador.scale.x;
+    minXMap = caixaMapa.min.x + margemParede;
+    maxXMap = caixaMapa.max.x - margemParede;
+    minZMap = caixaMapa.min.z + margemParede;
+    maxZMap = caixaMapa.max.z - margemParede;
+    colisoes = criarColisoes(mapa);
 }
 
 async function carregarModelos() {
@@ -46,10 +60,7 @@ async function carregarModelos() {
         '/assets/models/room-ash.glb',
         cena
     );
-
     mapa = modeloMapa.scene;
-
-    colisoes = criarColisoes(mapa);
 
     const modeloJogador = await loadModel(
         '/assets/models/ash.glb',
@@ -59,6 +70,7 @@ async function carregarModelos() {
     configurarAnimacoes(modeloJogador.animations, jogador);
     ajustarEscalaResponsiva();
     console.log('Modelos carregados!');
+    ajustarEscalaResponsiva();
 }
 
 window.addEventListener('resize', () => {
@@ -69,38 +81,26 @@ window.addEventListener('resize', () => {
     );
 
     if (jogador && mapa) {
-
-        ajustarEscalaResponsiva();
+        ajustarEscalaResponsiva();    
     }
 });
 
-let animando = true;
 function animar() {
-    if (!animando) return
     requestAnimationFrame(animar);
 
     const delta = relogio.getDelta();
 
     updatePlayer(jogador,colisoes,animacaoAndar,animacaoConversar);
     if (misturadorAnimacoes) misturadorAnimacoes.update(delta);
-    
+    verificarProximidadeDeObjs(jogador, mapa);
     renderizador.render(cena, camera);
 }
 
-export function pausarAnimacao() {
-    animando = false;
-}
-
-export function retomarAnimacao() {
-    if (!animando) {
-        animando = true;
-        animar();
-    }
-}
 async function iniciarJogo() {
-
     try {
         await carregarModelos();
+        carregarListaPokemon();
+        criarListaMusicas();
         animar();
     } catch (erro) {
         console.error(
@@ -110,7 +110,6 @@ async function iniciarJogo() {
     }
 }
 iniciarJogo();
-carregarListaPokemon();
 
 const frames = [
     "POKEDEX  .",
