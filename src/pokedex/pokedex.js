@@ -33,6 +33,9 @@ const limit = 151;
 let carregando = false;
 const maxPokemon = 1025;
 const campoPesquisa = document.getElementById("search");
+const selectFavoritos = document.getElementById("filtro-favoritos");
+const selectTipo = document.getElementById("filtro-tipo");
+const btnFavorito = document.getElementById("btn-favorito");
 let pesquisaAtiva = false;
 let temporizadorPesquisa;
 let listaNomesPromise = null;
@@ -81,6 +84,41 @@ const tiposPokemon = {
     fada: "fairy",
     fairy: "fairy"
 };
+
+function obterFavoritos() {
+    return JSON.parse(localStorage.getItem("pokedex_favoritos")) || [];
+}
+
+function ehFavorito(id) {
+    return obterFavoritos().includes(Number(id));
+}
+
+function atualizarBotaoFavorito(id) {
+    if (!btnFavorito) return;
+    const favoritado = ehFavorito(id);
+    btnFavorito.classList.toggle("ativo", favoritado);
+    btnFavorito.textContent = favoritado ? "★" : "☆";
+}
+
+function alternarFavorito() {
+    if (!pokemonAtual) return;
+    const favoritos = obterFavoritos();
+    const id = Number(pokemonAtual.id);
+    const indice = favoritos.indexOf(id);
+
+    if (indice === -1) {
+        favoritos.push(id);
+    } else {
+        favoritos.splice(indice, 1);
+    }
+
+    localStorage.setItem("pokedex_favoritos", JSON.stringify(favoritos));
+    atualizarBotaoFavorito(id);
+
+    if (selectFavoritos && selectFavoritos.value === "favoritos") {
+        pesquisarPokemon();
+    }
+}
 
 function normalizarTexto(texto) {
     return texto.normalize("NFD")
@@ -207,13 +245,15 @@ function criarCardPokemon(pokemon) {
 }
 
 async function pesquisarPokemon() {
-    const termoOriginal = campoPesquisa.value.trim();
+    const termoOriginal = campoPesquisa ? campoPesquisa.value.trim() : "";
     const termo = normalizarTexto(termoOriginal);
+    const filtroFav = selectFavoritos ? selectFavoritos.value : "todos";
+    const filtroTipo = selectTipo ? selectTipo.value : "todos";
 
     clearTimeout(temporizadorPesquisa);
 
     temporizadorPesquisa = setTimeout(async () => {
-        if (!termo) {
+        if (!termo && filtroFav === "todos" && filtroTipo === "todos") {
             pesquisaAtiva = false;
             pokemonList.innerHTML = "";
             offset = 0;
@@ -227,16 +267,51 @@ async function pesquisarPokemon() {
         pokemonList.scrollTop = 0;
 
         try {
-            const tipoApi = tiposPokemon[termo];
             let resultados = [];
 
-            if (tipoApi) {
+            if (filtroFav === "favoritos") {
+                const favoritosIds = obterFavoritos();
+
+                if (!favoritosIds.length) {
+                    pokemonList.innerHTML =
+                        '<p class="mensagem-pesquisa">Nenhum Pokémon favoritado.</p>';
+                    return;
+                }
+
+                const listaFav = await Promise.all(
+                    favoritosIds.map(async id => {
+                        try {
+                            return await obterPokemon(String(id));
+                        } catch {
+                            return null;
+                        }
+                    })
+                );
+
+                resultados = listaFav
+                    .filter(Boolean)
+                    .filter(p => {
+                        const passouTipo =
+                            filtroTipo === "todos" ||
+                            p.types.some(t => t.type.name === filtroTipo);
+
+                        const tipoDigitado = tiposPokemon[termo];
+                        const passouTermo =
+                            !termo ||
+                            normalizarTexto(p.name).includes(termo) ||
+                            String(p.id) === termo ||
+                            (tipoDigitado && p.types.some(t => t.type.name === tipoDigitado));
+
+                        return passouTipo && passouTermo;
+                    })
+                    .sort((a, b) => a.id - b.id);
+            } else if (filtroTipo !== "todos") {
                 const respostaTipo = await fetch(
-                    `https://pokeapi.co/api/v2/type/${tipoApi}`
+                    `https://pokeapi.co/api/v2/type/${filtroTipo}`
                 );
 
                 if (!respostaTipo.ok) {
-                    throw new Error("Não foi possível pesquisar esse tipo.");
+                    throw new Error("Não foi possível filtrar esse tipo.");
                 }
 
                 const dadosTipo = await respostaTipo.json();
@@ -254,28 +329,66 @@ async function pesquisarPokemon() {
 
                 resultados = lista
                     .filter(Boolean)
+                    .filter(p => {
+                        if (!termo) return true;
+                        const tipoDigitado = tiposPokemon[termo];
+                        return (
+                            normalizarTexto(p.name).includes(termo) ||
+                            String(p.id) === termo ||
+                            (tipoDigitado && p.types.some(t => t.type.name === tipoDigitado))
+                        );
+                    })
                     .sort((a, b) => a.id - b.id);
             } else {
-                const nomes = await obterListaNomes();
+                const tipoApi = tiposPokemon[termo];
 
-                const correspondencias = nomes.filter(item => {
-                    const nome = normalizarTexto(item.name);
-                    const id = item.url.split("/").filter(Boolean).pop();
+                if (tipoApi) {
+                    const respostaTipo = await fetch(
+                        `https://pokeapi.co/api/v2/type/${tipoApi}`
+                    );
 
-                    return nome.includes(termo) || id === termo;
-                }).slice(0, 60);
+                    if (!respostaTipo.ok) {
+                        throw new Error("Não foi possível pesquisar esse tipo.");
+                    }
 
-                resultados = (
-                    await Promise.all(
-                        correspondencias.map(async item => {
+                    const dadosTipo = await respostaTipo.json();
+                    const entradas = dadosTipo.pokemon.map(item => item.pokemon);
+
+                    const lista = await Promise.all(
+                        entradas.map(async item => {
                             try {
                                 return await obterPokemon(item.url);
                             } catch {
                                 return null;
                             }
                         })
-                    )
-                ).filter(Boolean);
+                    );
+
+                    resultados = lista
+                        .filter(Boolean)
+                        .sort((a, b) => a.id - b.id);
+                } else {
+                    const nomes = await obterListaNomes();
+
+                    const correspondencias = nomes.filter(item => {
+                        const nome = normalizarTexto(item.name);
+                        const id = item.url.split("/").filter(Boolean).pop();
+
+                        return nome.includes(termo) || id === termo;
+                    }).slice(0, 60);
+
+                    resultados = (
+                        await Promise.all(
+                            correspondencias.map(async item => {
+                                try {
+                                    return await obterPokemon(item.url);
+                                } catch {
+                                    return null;
+                                }
+                            })
+                        )
+                    ).filter(Boolean);
+                }
             }
 
             if (!resultados.length) {
@@ -298,6 +411,19 @@ async function pesquisarPokemon() {
                 '<p class="mensagem-pesquisa">Não foi possível pesquisar. Tente novamente.</p>';
         }
     }, 300);
+}
+
+if (campoPesquisa) {
+    campoPesquisa.addEventListener("input", pesquisarPokemon);
+}
+if (selectFavoritos) {
+    selectFavoritos.addEventListener("change", pesquisarPokemon);
+}
+if (selectTipo) {
+    selectTipo.addEventListener("change", pesquisarPokemon);
+}
+if (btnFavorito) {
+    btnFavorito.addEventListener("click", alternarFavorito);
 }
 
 if (campoPesquisa) {
@@ -376,6 +502,8 @@ function renderizarStats(pokemon) {
 
 function mostrarPokemon(pokemon) {
     pokemonAtual = pokemon;
+    pokemonAtualId = pokemon.id;
+    atualizarBotaoFavorito(pokemon.id);
 
     const urlParts = pokemon.species.url.split('/');
     const speciesId = urlParts[urlParts.length - 2];

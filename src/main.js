@@ -39,7 +39,7 @@ function ajustarEscalaResponsiva() {
         jogador.scale.setScalar(0.4);
         mapa.scale.setScalar(0.5);
         jogador.position.set(1, 0, 1);
-   
+
     } else {
         jogador.scale.setScalar(0.5);
         mapa.scale.setScalar(1);
@@ -81,7 +81,7 @@ window.addEventListener('resize', () => {
     );
 
     if (jogador && mapa) {
-        ajustarEscalaResponsiva();    
+        ajustarEscalaResponsiva();
     }
 });
 
@@ -90,7 +90,7 @@ function animar() {
 
     const delta = relogio.getDelta();
 
-    updatePlayer(jogador,colisoes,animacaoAndar,animacaoConversar);
+    updatePlayer(jogador, colisoes, animacaoAndar, animacaoConversar);
     if (misturadorAnimacoes) misturadorAnimacoes.update(delta);
     verificarProximidadeDeObjs(jogador, mapa);
     renderizador.render(cena, camera);

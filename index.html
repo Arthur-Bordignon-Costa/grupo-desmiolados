@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="./public/assets/img/pokebolaIcon.png" />
@@ -11,6 +12,7 @@
   <link rel="stylesheet" href="./styles/tv.css">
   <link rel="stylesheet" href="./styles/modal-music.css">
 </head>
+
 <body>
   <audio id="player" style="display:none"></audio>
   <div id="modal-musicas" class="modal-overlay" aria-hidden="true">
@@ -29,7 +31,7 @@
       </div>
 
       <ul class="modal-lista" id="modal-lista-musicas">
-        
+
       </ul>
 
       <div class="modal-player">
@@ -42,37 +44,38 @@
         </div>
 
         <div class="player-controles">
-          
+
           <button class="player-btn" id="btn-shuffle" title="Aleatório">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/>
+              <path
+                d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" />
             </svg>
           </button>
-          
+
           <button class="player-btn" id="btn-anterior" title="Anterior">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
             </svg>
           </button>
 
           <button class="player-btn btn-play" id="btn-play-pause" title="Play/Pause">
             <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z"/>
+              <path d="M8 5v14l11-7z" />
             </svg>
             <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none">
-              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
           </button>
-          
+
           <button class="player-btn" id="btn-proximo" title="Próximo">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6 18l8.5-6L6 6v12zm2-8.14L11.03 12 8 14.14V9.86zM16 6h2v12h-2z"/>
+              <path d="M6 18l8.5-6L6 6v12zm2-8.14L11.03 12 8 14.14V9.86zM16 6h2v12h-2z" />
             </svg>
           </button>
-          
+
           <button class="player-btn" id="btn-repeat" title="Repetir">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+              <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
             </svg>
           </button>
         </div>
@@ -131,6 +134,34 @@
     <div class="main">
       <div class="left-panel">
         <input type="text" class="search" id="search" placeholder="⌕ Pesquisar">
+        <div class="filtros-pokedex">
+          <select id="filtro-favoritos" class="pokedex-select" aria-label="Filtrar por favoritos">
+            <option value="todos">Todos</option>
+            <option value="favoritos">★ Favoritos</option>
+          </select>
+
+          <select id="filtro-tipo" class="pokedex-select" aria-label="Filtrar por tipo">
+            <option value="todos">Todos os tipos</option>
+            <option value="normal">Normal</option>
+            <option value="fire">Fogo</option>
+            <option value="water">Água</option>
+            <option value="grass">Planta</option>
+            <option value="electric">Elétrico</option>
+            <option value="ice">Gelo</option>
+            <option value="fighting">Lutador</option>
+            <option value="poison">Venenoso</option>
+            <option value="ground">Terrestre</option>
+            <option value="flying">Voador</option>
+            <option value="psychic">Psíquico</option>
+            <option value="bug">Inseto</option>
+            <option value="rock">Pedra</option>
+            <option value="ghost">Fantasma</option>
+            <option value="dragon">Dragão</option>
+            <option value="dark">Sombrio</option>
+            <option value="steel">Aço</option>
+            <option value="fairy">Fada</option>
+          </select>
+        </div>
         <div class="pokemon-grid" id="pokemonList">
 
         </div>
@@ -143,6 +174,7 @@
           <span class="name" id="pokemonName">
             Bulbasaur
           </span>
+          <button type="button" id="btn-favorito" class="btn-favorito" title="Favoritar Pokémon">☆</button>
         </div>
         <div class="display">
           <div class="types" id="types"></div>
@@ -249,4 +281,5 @@
   </div>
   <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>
